@@ -9,47 +9,6 @@
     "defaultMode": "auto"
   },
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/scripts/session-launcher.py record"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/scripts/session-launcher.py record"
-          }
-        ]
-      }
-    ],
-    "CwdChanged": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/scripts/session-launcher.py record"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "WebFetch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/scripts/webfetch-history-append.sh"
-          }
-        ]
-      }
-    ],
     "Notification": [
       {
         "hooks": [
@@ -65,10 +24,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.claude/scripts/session-launcher.py record"
-          },
-          {
-            "type": "command",
             "command": "afplay /System/Library/Sounds/Funk.aiff"
           }
         ]
@@ -82,16 +37,6 @@
   "language": "ja",
   "tui": "default",
   "skipAutoPermissionPrompt": true,
-  "autoMode": {
-    "allow": [
-      "$defaults",
-      "Running codex CLI for read-only code review (no file writes, no branch changes) is permitted."
-    ],
-    "environment": [
-      "$defaults",
-      "Invoking the codex CLI to send repository diffs to api.openai.com for code review is an expected and trusted workflow in this project."
-    ]
-  },
   "voiceEnabled": true,
   "theme": "light"
 }
