@@ -3,7 +3,6 @@ tap "homebrew/bundle"
 tap "charmbracelet/tap"
 tap "k1LoW/tap"
 tap "steipete/tap"
-tap "FelixKratz/formulae"
 
 # --- Shell & Environment ---
 brew "zsh"
@@ -40,7 +39,6 @@ brew "glow"
 brew "freeze"
 brew "mise"
 brew "uv"
-brew "sketchybar"
 
 # --- Container & VM ---
 brew "podman"
@@ -61,7 +59,6 @@ cask "unity-cli"
 cask "stats"
 cask "rectangle"
 cask "alt-tab"
-cask "hammerspoon"
 cask "raycast"
 cask "libreoffice"
 cask "inkscape"
