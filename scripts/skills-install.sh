@@ -4,7 +4,6 @@ set -euo pipefail
 
 : "${AGENT_SKILLS_DIR:?AGENT_SKILLS_DIR is required}"
 : "${CLAUDE_SKILLS_DIR:?CLAUDE_SKILLS_DIR is required}"
-: "${CODEX_SKILLS_DIR:?CODEX_SKILLS_DIR is required}"
 
 is_managed_skill() {
   local skill_file_path expected_repository expected_skill_path
@@ -41,7 +40,6 @@ for skill_spec in "$@"; do
   esac
   canonical_path="$AGENT_SKILLS_DIR/$skill"
   claude_path="$CLAUDE_SKILLS_DIR/$skill"
-  codex_path="$CODEX_SKILLS_DIR/$skill"
 
   if [ -L "$canonical_path" ]; then
     if is_managed_skill "$canonical_path" "$repository" "$expected_skill_path"; then
@@ -83,20 +81,5 @@ for skill_spec in "$@"; do
       link_target="$canonical_path"
     fi
     ln -s "$link_target" "$claude_path"
-  fi
-
-  if [ -L "$codex_path" ]; then
-    target=$(readlink "$codex_path")
-    if [ -e "$codex_path" ] && { [ "$codex_path" -ef "$canonical_path" ] || is_managed_skill "$codex_path" "$repository" "$expected_skill_path"; }; then
-      rm -f "$codex_path"
-    else
-      printf '%s\n' "既存の外部 symlink を保持します: $codex_path -> $target"
-    fi
-  elif [ -e "$codex_path" ]; then
-    if is_managed_skill "$codex_path" "$repository" "$expected_skill_path"; then
-      rm -rf "$codex_path"
-    else
-      printf '%s\n' "管理外の既存 skill を保持します: $codex_path"
-    fi
   fi
 done
