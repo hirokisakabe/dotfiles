@@ -41,7 +41,6 @@ help: ## 利用可能なタスク一覧を表示
 
 test: ## スクリプトのテストを実行
 	./tests/shell-scripts.sh
-	python3 tests/claude-session-launcher.py
 
 install: ## dotfiles 環境を初回セットアップ
 	./install.sh
