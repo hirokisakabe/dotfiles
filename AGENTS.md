@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-This file is the single source of truth for AI coding agents (Claude Code, Codex CLI 等) working in this repository. `CLAUDE.md` is a symlink to this file.
+This file is the single source of truth for AI coding agents (Claude Code 等) working in this repository. `CLAUDE.md` is a symlink to this file.
 
 ## Overview
 
@@ -8,10 +8,8 @@ macOS 向けの dotfiles リポジトリ。Homebrew でパッケージ管理、G
 
 ## Project Structure & Module Organization
 
-- `packages/`: one directory per tool (`zsh`, `vim`, `wezterm`, `git`, `codex`, etc.).
+- `packages/`: one directory per tool (`zsh`, `vim`, `wezterm`, `git`, `claude`, etc.).
 - `packages/*/`: mirrored home-directory layout (for example, `packages/yazi/.config/yazi/`).
-- `packages/codex/`: contains Stow-managed `AGENTS.md` and `rules/default.rules`。
-- `config/codex/config.toml`: `/etc/codex/config.toml` へ導入する共有Codex設定の正本。
 - `Makefile`: primary task entrypoint for setup, linking, and package maintenance.
 - `install.sh`: bootstrap script used by `make install`.
 - `Brewfile` / `Brewfile.lock.json`: Homebrew package definitions and lock data.
@@ -25,9 +23,7 @@ packages/           # Stow パッケージ（各ツールの設定ファイル�
 ├── mise/          # .config/mise/config.toml（開発 CLI の宣言元）
 ├── starship/      # .config/starship.toml
 ├── yazi/          # .config/yazi/yazi.toml
-├── claude/        # .claude/settings.json, .claude/CLAUDE.md
-└── codex/         # .codex/AGENTS.md, rules/default.rules
-config/codex/      # /etc/codex/config.toml の共有設定正本
+└── claude/        # .claude/settings.json, .claude/CLAUDE.md
 ```
 
 ### Stow の仕組み

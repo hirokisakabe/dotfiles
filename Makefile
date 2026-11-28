@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-PACKAGES := zsh vim wezterm git starship yazi bat tig lazygit claude codex copilot gh-dash mise npm pnpm uv atuin
+PACKAGES := zsh vim wezterm git starship yazi bat tig lazygit claude gh-dash mise npm pnpm uv atuin
 
 # owner/repo:skill-name または owner/repo:path/to/skill で指定する。
 AGENT_SKILLS := \
@@ -24,13 +24,9 @@ AGENT_SKILLS := \
 	Owl-Listener/designer-skills:designer-toolkit/skills/ux-writing \
 	vercel-labs/agent-browser:agent-browser
 
-# skillの正本は共通ディレクトリ。Codexは直接参照し、Claudeはsymlink経由で参照する。
+# skillの正本は共通ディレクトリ。Claudeはsymlink経由で参照する。
 AGENT_SKILLS_DIR ?= $(HOME)/.agents/skills
 CLAUDE_SKILLS_DIR ?= $(HOME)/.claude/skills
-CODEX_SKILLS_DIR ?= $(HOME)/.codex/skills
-CODEX_SHARED_CONFIG := config/codex/config.toml
-CODEX_SYSTEM_CONFIG ?= /etc/codex/config.toml
-CODEX_CONFIG_SUDO ?= sudo
 
 .PHONY: help test install _install update doctor \
 	brew-install brew-update brewfile-dump brew-prune \
@@ -38,16 +34,13 @@ CODEX_CONFIG_SUDO ?= sudo
 	mise-install skills-install skills-update \
 	gh-extensions-install gh-extensions-update \
 	gitalias-install gitalias-update \
-	vim-plugins-install vim-plugins-update bat-cache-build \
-	codex-system-config-dry-run codex-system-config-install \
-	codex-system-config-check codex-system-config-verify
+	vim-plugins-install vim-plugins-update bat-cache-build
 
 help: ## 利用可能なタスク一覧を表示
 	@awk 'BEGIN {FS = ":.*## "; count = 0} /^[a-zA-Z][a-zA-Z0-9_-]*:.*## / {names[count] = $$1; descriptions[count] = $$2; if (length($$1) > width) width = length($$1); count++} END {for (i = 0; i < count; i++) printf "\033[36m%-*s\033[0m %s\n", width + 2, names[i], descriptions[i]}' $(MAKEFILE_LIST)
 
 test: ## スクリプトのテストを実行
 	./tests/shell-scripts.sh
-	python3 tests/claude-session-launcher.py
 
 install: ## dotfiles 環境を初回セットアップ
 	./install.sh
@@ -124,7 +117,6 @@ mise-install: ## mise 管理の開発ツールをインストール
 skills-install: ## 管理対象の agent skill をインストール
 	@AGENT_SKILLS_DIR="$(AGENT_SKILLS_DIR)" \
 	CLAUDE_SKILLS_DIR="$(CLAUDE_SKILLS_DIR)" \
-	CODEX_SKILLS_DIR="$(CODEX_SKILLS_DIR)" \
 		./scripts/skills-install.sh $(AGENT_SKILLS)
 
 skills-update: ## インストール済みの agent skill を更新
@@ -157,24 +149,6 @@ vim-plugins-update: vim-plugins-install ## 管理対象の Vim プラグイン�
 
 bat-cache-build: ## bat のテーマキャッシュを再構築
 	bat cache --build
-
-# 共有Codex設定はmake installの対象外。初回・更新時は以下を順に実行する。
-# make codex-system-config-dry-run → make codex-system-config-install → make codex-system-config-verify
-codex-system-config-dry-run: ## system configの適用内容または差分を表示
-	@CODEX_SHARED_CONFIG="$(CODEX_SHARED_CONFIG)" CODEX_SYSTEM_CONFIG="$(CODEX_SYSTEM_CONFIG)" \
-		CODEX_CONFIG_SUDO="$(CODEX_CONFIG_SUDO)" ./scripts/codex-system-config.sh dry-run
-
-codex-system-config-install: codex-system-config-dry-run ## 共有Codex設定をsystem configへ導入・更新
-	@CODEX_SHARED_CONFIG="$(CODEX_SHARED_CONFIG)" CODEX_SYSTEM_CONFIG="$(CODEX_SYSTEM_CONFIG)" \
-		CODEX_CONFIG_SUDO="$(CODEX_CONFIG_SUDO)" ./scripts/codex-system-config.sh install
-
-codex-system-config-check: ## 共有Codex設定を一時CODEX_HOMEで非破壊検証
-	@CODEX_SHARED_CONFIG="$(CODEX_SHARED_CONFIG)" CODEX_SYSTEM_CONFIG="$(CODEX_SYSTEM_CONFIG)" \
-		CODEX_CONFIG_SUDO="$(CODEX_CONFIG_SUDO)" ./scripts/codex-system-config.sh check
-
-codex-system-config-verify: ## 導入済みsystem configの有効値をcodex doctorで検証
-	@CODEX_SHARED_CONFIG="$(CODEX_SHARED_CONFIG)" CODEX_SYSTEM_CONFIG="$(CODEX_SYSTEM_CONFIG)" \
-		CODEX_CONFIG_SUDO="$(CODEX_CONFIG_SUDO)" ./scripts/codex-system-config.sh verify
 
 doctor: ## dotfiles のセットアップ状態を読み取り専用で検査
 	@./scripts/doctor.sh $(PACKAGES)
