@@ -106,6 +106,36 @@ config.keys = {
 }
 config.window_close_confirmation = 'NeverPrompt'
 
+-- 画像の絶対パスをリンク化し、Cmd+クリックで Chrome で開く
+config.hyperlink_rules = wezterm.default_hyperlink_rules()
+table.insert(config.hyperlink_rules, {
+  regex = [[/(?:Users|private|tmp|var|Volumes)/[\w.@~+%/-]+\.(?i:png|jpe?g|gif|webp|svg)\b]],
+  format = 'file://$0',
+})
+
+config.mouse_bindings = {
+  {
+    event = { Up = { streak = 1, button = 'Left' } },
+    mods = 'CMD',
+    action = wezterm.action.OpenLinkAtMouseCursor,
+  },
+  {
+    event = { Down = { streak = 1, button = 'Left' } },
+    mods = 'CMD',
+    action = wezterm.action.Nop,
+  },
+}
+
+wezterm.on('open-uri', function(window, pane, uri)
+  local path = uri:match('^file://(.+)$')
+  local ext = path and path:lower():match('%.(%a+)$')
+  local images = { png = true, jpg = true, jpeg = true, gif = true, webp = true, svg = true }
+  if ext and images[ext] then
+    wezterm.background_child_process { 'open', '-a', 'Google Chrome', path }
+    return false
+  end
+end)
+
 wezterm.on('format-tab-title', function(tab, tabs, panes, tab_config, hover, max_width)
   local pane = tab.active_pane
   local title = pane.title
