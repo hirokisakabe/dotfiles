@@ -53,10 +53,10 @@ backend = "npm:agent-browser"
 specifiers = ["0.39.2"]
 
 [[tools."npm:aze-cli"]]
-version = "0.5.5"
-aube = { path = "locks/npm-aze-cli/0.5.5", digest = "sha256:3ba0c2e6dce415ddbbc73be70165674f6260698e6619f5c515542ea7388f126d" }
+version = "0.6.0"
+aube = { path = "locks/npm-aze-cli/0.6.0", digest = "sha256:94020c0a7868adef91c439c0b5b914b8d2f0d5d49f631ac1802b8aac6884f6e7" }
 backend = "npm:aze-cli"
-specifiers = ["0.5.5"]
+specifiers = ["0.6.0"]
 
 [[tools."npm:neon"]]
 version = "8.11.1"
