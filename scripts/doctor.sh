@@ -28,7 +28,7 @@ check_stow() {
   set -e
   [ -z "$output" ] || printf '%s\n' "$output"
   [ "$stow_status" -eq 0 ] || return "$stow_status"
-  if printf '%s\n' "$output" | grep -Eq '^(LINK|MKDIR):'; then
+  if grep -Eq '^(LINK|MKDIR):' <<<"$output"; then
     printf 'Stow would create links or directories.\n' >&2
     return 1
   fi
@@ -38,8 +38,8 @@ check_stow() {
 check_gh_extensions() {
   local output
   output=$(gh extension list)
-  printf '%s\n' "$output" | grep -Fq 'dlvhdr/gh-dash' &&
-    printf '%s\n' "$output" | grep -Fq 'babarot/gh-infra'
+  grep -Fq 'dlvhdr/gh-dash' <<<"$output" &&
+    grep -Fq 'babarot/gh-infra' <<<"$output"
 }
 
 run_check "Homebrew dependencies" brew bundle check --verbose --file=Brewfile
