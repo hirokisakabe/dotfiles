@@ -99,7 +99,7 @@ EOF
 test_doctor() {
   local home output
   home="$test_root/doctor-home"
-  mkdir -p "$home/.git-extensions" "$home/.vim/pack/themes/start/iceberg.vim"
+  mkdir -p "$home/.git-extensions" "$home/.vim/pack/themes/start/catppuccin"
   : >"$home/.git-extensions/gitalias.txt"
   write_doctor_mocks
 

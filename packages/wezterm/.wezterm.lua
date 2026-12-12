@@ -6,47 +6,15 @@ if wezterm.config_builder then
   config = wezterm.config_builder()
 end
 
-local background = '#f7f8f8'
-local surface = '#e8ebec'
-local foreground = '#1f2326'
-local muted = '#737a7e'
-local accent = '#1f2326'
-local border = '#cbd1d4'
+-- Catppuccin Latte palette
+local background = '#eff1f5' -- base
+local surface = '#e6e9ef'    -- mantle
+local hover_bg = '#ccd0da'   -- surface0
+local foreground = '#4c4f69' -- text
+local muted = '#6c6f85'      -- subtext0
+local border = '#dce0e8'     -- crust
 
--- Atrium Library: cool architectural whites, black details, and open space.
-config.color_schemes = {
-  ['Atrium Library'] = {
-    foreground = foreground,
-    background = background,
-    cursor_bg = accent,
-    cursor_fg = background,
-    cursor_border = accent,
-    selection_fg = foreground,
-    selection_bg = '#dce1e3',
-    split = '#cbd1d4',
-    ansi = {
-      '#292b2d',
-      '#945f5f',
-      '#687768',
-      '#827458',
-      '#687078',
-      '#756d7a',
-      '#657575',
-      '#dfe1e0',
-    },
-    brights = {
-      '#767b80',
-      '#a36d6d',
-      '#768576',
-      '#908266',
-      '#767e86',
-      '#837b88',
-      '#738383',
-      '#ffffff',
-    },
-  },
-}
-config.color_scheme = 'Atrium Library'
+config.color_scheme = 'Catppuccin Latte'
 
 config.font = wezterm.font_with_fallback {
   { family = "OverpassM Nerd Font" },
@@ -84,7 +52,7 @@ config.colors = {
       fg_color = muted,
     },
     inactive_tab_hover = {
-      bg_color = '#dde1e3',
+      bg_color = hover_bg,
       fg_color = foreground,
     },
     new_tab = {
@@ -92,7 +60,7 @@ config.colors = {
       fg_color = muted,
     },
     new_tab_hover = {
-      bg_color = '#dde1e3',
+      bg_color = hover_bg,
       fg_color = foreground,
     },
   },

@@ -42,18 +42,18 @@ alias gwr='cd $(git worktree list | head -1 | awk "{print \$1}")'
 # starship
 eval "$(starship init zsh)"
 
-# Atrium Library palette
+# Catppuccin Latte palette
 # eza
-export EZA_COLORS="di=1;38;2;89;97;102:ln=38;2;101;117;117:ex=38;2;104;119;104:fi=38;2;31;35;38:*.md=38;2;117;109;122:*.json=38;2;130;116;88:*.lock=38;2;115;122;126:*.toml=38;2;130;116;88:*.yml=38;2;130;116;88:*.yaml=38;2;130;116;88"
+export EZA_COLORS="di=1;38;2;30;102;245:ln=38;2;23;146;153:ex=38;2;64;160;43:fi=38;2;76;79;105:*.md=38;2;136;57;239:*.json=38;2;223;142;29:*.lock=38;2;156;160;176:*.toml=38;2;223;142;29:*.yml=38;2;223;142;29:*.yaml=38;2;223;142;29"
 
 # fzf
 export FZF_DEFAULT_OPTS="
   --border=rounded --preview-border=rounded --margin=1 --padding=1,2
-  --color=fg:#1f2326,bg:#f7f8f8,hl:#687078
-  --color=fg+:#1f2326,bg+:#dce1e3,hl+:#596166
-  --color=info:#687768,prompt:#596166,pointer:#687078
-  --color=marker:#827458,spinner:#657575,header:#737a7e
-  --color=border:#cbd1d4"
+  --color=fg:#4c4f69,bg:#eff1f5,hl:#d20f39
+  --color=fg+:#4c4f69,bg+:#ccd0da,hl+:#d20f39
+  --color=info:#8839ef,prompt:#8839ef,pointer:#dc8a78
+  --color=marker:#7287fd,spinner:#dc8a78,header:#d20f39
+  --color=border:#9ca0b0"
 source <(fzf --zsh)
 
 # zoxide

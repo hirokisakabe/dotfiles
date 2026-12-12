@@ -34,24 +34,24 @@ hooksPath = ~/.git-hooks
 diffFilter = delta --color-only
 
 [delta]
-# Atrium Library palette
+# Catppuccin Latte palette
 navigate = true
 line-numbers = true
 syntax-theme = ansi
-minus-style = syntax "#f2e6e6"
-minus-emph-style = syntax "#e8d2d2"
-plus-style = syntax "#e8eee8"
-plus-emph-style = syntax "#d6e2d6"
+minus-style = syntax "#f4d6dd"
+minus-emph-style = syntax "#ecb3c0"
+plus-style = syntax "#d9ecd5"
+plus-emph-style = syntax "#b9dcb1"
 zero-style = syntax
-line-numbers-minus-style = "#945f5f"
-line-numbers-plus-style = "#687768"
-line-numbers-left-style = "#737a7e"
-line-numbers-right-style = "#737a7e"
-line-numbers-zero-style = "#737a7e"
-file-style = "#687078" bold
-file-decoration-style = "#cbd1d4" ul
-hunk-header-style = "#756d7a" bold
-hunk-header-decoration-style = "#cbd1d4" box
+line-numbers-minus-style = "#d20f39"
+line-numbers-plus-style = "#40a02b"
+line-numbers-left-style = "#9ca0b0"
+line-numbers-right-style = "#9ca0b0"
+line-numbers-zero-style = "#9ca0b0"
+file-style = "#1e66f5" bold
+file-decoration-style = "#bcc0cc" ul
+hunk-header-style = "#8839ef" bold
+hunk-header-decoration-style = "#bcc0cc" box
 
 [merge]
 conflictStyle = zdiff3

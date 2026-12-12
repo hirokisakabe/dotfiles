@@ -10,18 +10,18 @@ $line_break\
 $character"""
 
 
-# Atrium Library palette
+# Catppuccin Latte palette
 [directory]
-style = "bold #41484c"
+style = "bold #1e66f5"
 
 [character]
-success_symbol = "[❯](#1f2326)"
-error_symbol = "[❯](#945f5f)"
-vimcmd_symbol = "[❮](#596166)"
+success_symbol = "[❯](#40a02b)"
+error_symbol = "[❯](#d20f39)"
+vimcmd_symbol = "[❮](#8839ef)"
 
 [git_branch]
 format = "[$branch]($style)"
-style = "bold #596166"
+style = "bold #8839ef"
 
 [git_status]
 format = "[(*$conflicted$untracked$modified$staged$renamed$deleted) ($ahead_behind$stashed)]($style)"

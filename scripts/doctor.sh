@@ -28,7 +28,7 @@ check_stow() {
   set -e
   [ -z "$output" ] || printf '%s\n' "$output"
   [ "$stow_status" -eq 0 ] || return "$stow_status"
-  if printf '%s\n' "$output" | grep -Eq '^(LINK|MKDIR):'; then
+  if grep -Eq '^(LINK|MKDIR):' <<<"$output"; then
     printf 'Stow would create links or directories.\n' >&2
     return 1
   fi
@@ -38,8 +38,8 @@ check_stow() {
 check_gh_extensions() {
   local output
   output=$(gh extension list)
-  printf '%s\n' "$output" | grep -Fq 'dlvhdr/gh-dash' &&
-    printf '%s\n' "$output" | grep -Fq 'babarot/gh-infra'
+  grep -Fq 'dlvhdr/gh-dash' <<<"$output" &&
+    grep -Fq 'babarot/gh-infra' <<<"$output"
 }
 
 run_check "Homebrew dependencies" brew bundle check --verbose --file=Brewfile
@@ -48,7 +48,7 @@ run_check "zsh syntax" zsh -n packages/zsh/.zshrc
 run_check "mise installation" mise doctor
 run_check "GitHub CLI extensions" check_gh_extensions
 run_check "GitAlias" test -f "$HOME/.git-extensions/gitalias.txt"
-run_check "Vim plugins" test -d "$HOME/.vim/pack/themes/start/iceberg.vim"
+run_check "Vim plugins" test -d "$HOME/.vim/pack/themes/start/catppuccin"
 run_check "bat theme cache" sh -c 'bat --list-themes | grep -Fxq Iceberg'
 
 printf '\n'
