@@ -20,7 +20,7 @@ brew "tig"
 brew "lazygit"
 brew "serie"
 brew "gh"
-brew "k1LoW/tap/git-wt"
+brew "k1LoW/tap/git-wt", trusted: true
 brew "actionlint"
 brew "gitleaks"
 brew "shellcheck"
@@ -36,7 +36,7 @@ brew "xh"
 brew "bottom"
 brew "yazi"
 brew "glow"
-brew "freeze"
+brew "charmbracelet/tap/freeze", trusted: true
 brew "mise"
 brew "uv"
 
