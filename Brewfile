@@ -66,6 +66,7 @@ cask "inkscape"
 cask "logi-options+"
 cask "deepl"
 cask "lulu"
+cask "ubersicht"
 
 # --- Fonts ---
 cask "font-hackgen-nerd"
