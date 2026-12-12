@@ -30,7 +30,7 @@ CLAUDE_SKILLS_DIR ?= $(HOME)/.claude/skills
 
 .PHONY: help test install _install update doctor \
 	brew-install brew-update brewfile-dump brew-prune \
-	stow-link stow-unlink _clean-legacy-claude-skills-stow \
+	stow-link stow-unlink _clean-legacy-claude-skills-stow ubersicht-link \
 	mise-install skills-install skills-update \
 	gh-extensions-install gh-extensions-update \
 	gitalias-install gitalias-update \
@@ -48,6 +48,7 @@ install: ## dotfiles 環境を初回セットアップ
 _install:
 	$(MAKE) brew-install
 	$(MAKE) stow-link
+	$(MAKE) ubersicht-link
 	$(MAKE) mise-install
 	$(MAKE) skills-install
 	$(MAKE) gh-extensions-install
@@ -110,6 +111,9 @@ _clean-legacy-claude-skills-stow:
 			case "$$target" in *packages/claude-skills/.claude/skills/*) rm -f "$$link" ;; esac; \
 		done; \
 	fi
+
+ubersicht-link: ## Übersicht の widgets フォルダを ubersicht/widgets へリンク
+	./scripts/ubersicht-link.sh "$(CURDIR)/ubersicht/widgets"
 
 mise-install: ## mise 管理の開発ツールをインストール
 	mise install
