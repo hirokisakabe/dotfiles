@@ -1,8 +1,9 @@
 syntax on
 
-" Iceberg colorscheme (cocopon/iceberg.vim) - install.sh で clone される
+" Catppuccin colorscheme (catppuccin/vim) - make vim-plugins-install で clone される
 set termguicolors
-silent! colorscheme iceberg
+set background=light
+silent! colorscheme catppuccin_latte
 
 let g:netrw_banner = 0
 

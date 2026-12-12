@@ -1,24 +1,26 @@
-# Atrium Library palette
+# Catppuccin Latte palette (catppuccin/lazygit latte-blue)
 gui:
   theme:
     activeBorderColor:
-      - "#596166"
+      - "#1e66f5"
       - bold
     inactiveBorderColor:
-      - "#cbd1d4"
+      - "#6c6f85"
     optionsTextColor:
-      - "#687078"
+      - "#1e66f5"
     selectedLineBgColor:
-      - "#dce1e3"
+      - "#ccd0da"
     selectedRangeBgColor:
-      - "#cbd1d4"
+      - "#ccd0da"
     cherryPickedCommitBgColor:
-      - "#d6e2d6"
+      - "#bcc0cc"
     cherryPickedCommitFgColor:
-      - "#687768"
+      - "#1e66f5"
     unstagedChangesColor:
-      - "#945f5f"
+      - "#d20f39"
     defaultFgColor:
-      - "#1f2326"
+      - "#4c4f69"
+    searchingActiveBorderColor:
+      - "#df8e1d"
   authorColors:
-    "*": "#756d7a"
+    "*": "#7287fd"
