@@ -34,6 +34,7 @@ brew "jq"
 brew "yq"
 brew "xh"
 brew "bottom"
+brew "killport"
 brew "yazi"
 brew "glow"
 brew "charmbracelet/tap/freeze", trusted: true
