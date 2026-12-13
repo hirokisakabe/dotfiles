@@ -31,6 +31,7 @@ CLAUDE_SKILLS_DIR ?= $(HOME)/.claude/skills
 .PHONY: help test install _install update doctor \
 	brew-install brew-update brewfile-dump brew-prune \
 	stow-link stow-unlink _clean-legacy-claude-skills-stow ubersicht-link \
+	macos-defaults \
 	mise-install skills-install skills-update \
 	gh-extensions-install gh-extensions-update \
 	gitalias-install gitalias-update \
@@ -114,6 +115,9 @@ _clean-legacy-claude-skills-stow:
 
 ubersicht-link: ## Übersicht の widgets フォルダを ubersicht/widgets へリンク
 	./scripts/ubersicht-link.sh "$(CURDIR)/ubersicht/widgets"
+
+macos-defaults: ## macOS の defaults 設定を適用（システム設定を書き換えるため手動で実行）
+	./scripts/macos-defaults.sh
 
 mise-install: ## mise 管理の開発ツールをインストール
 	mise install

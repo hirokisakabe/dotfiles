@@ -137,7 +137,31 @@ test_ubersicht_link() {
   assert_contains "$output" '管理外のリンクがあります'
 }
 
+test_macos_defaults() {
+  local log output
+  log="$test_root/macos-defaults.log"
+  cat >"$bin_dir/defaults" <<'EOF'
+#!/usr/bin/env bash
+printf 'defaults %s\n' "$*" >>"$MACOS_DEFAULTS_LOG"
+EOF
+  cat >"$bin_dir/killall" <<'EOF'
+#!/usr/bin/env bash
+printf 'killall %s\n' "$*" >>"$MACOS_DEFAULTS_LOG"
+EOF
+  chmod +x "$bin_dir/defaults" "$bin_dir/killall"
+
+  output=$(PATH="$bin_dir:$PATH" MACOS_DEFAULTS_LOG="$log" "$repo_root/scripts/macos-defaults.sh")
+  assert_contains "$output" 'macOS の defaults 設定を適用しました'
+  output=$(cat "$log")
+  assert_contains "$output" 'defaults write com.apple.dock autohide -bool true'
+  assert_contains "$output" 'defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1'
+  assert_contains "$output" 'defaults write com.apple.controlcenter NSStatusItem Visible Battery -bool false'
+  assert_contains "$output" 'killall SystemUIServer'
+  rm -f "$bin_dir/defaults" "$bin_dir/killall"
+}
+
 test_skills_install
 test_doctor
+test_macos_defaults
 test_ubersicht_link
 printf 'All shell script tests passed.\n'
