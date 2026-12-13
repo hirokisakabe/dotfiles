@@ -22,7 +22,8 @@ AGENT_SKILLS := \
 	Owl-Listener/designer-skills:visual-critique/skills/critique-information-density \
 	Owl-Listener/designer-skills:visual-critique/skills/critique-visual-hierarchy \
 	Owl-Listener/designer-skills:designer-toolkit/skills/ux-writing \
-	vercel-labs/agent-browser:agent-browser
+	vercel-labs/agent-browser:agent-browser \
+	coji/natural-japanese:natural-japanese
 
 # skillの正本は共通ディレクトリ。Claudeはsymlink経由で参照する。
 AGENT_SKILLS_DIR ?= $(HOME)/.agents/skills
