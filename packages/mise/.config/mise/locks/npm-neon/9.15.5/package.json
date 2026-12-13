@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "aze-cli": "0.7.0"
+    "neon": "9.15.5"
   }
 }

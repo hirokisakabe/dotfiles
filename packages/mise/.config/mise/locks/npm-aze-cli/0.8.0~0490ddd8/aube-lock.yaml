@@ -9,16 +9,16 @@ importers:
   .:
     dependencies:
       aze-cli:
-        specifier: 0.7.0
-        version: 0.7.0
+        specifier: 0.8.0
+        version: 0.8.0
 
 packages:
 
-  aze-cli@0.7.0:
-    resolution: {integrity: sha512-hU73uM77sylqpZ9mJrNHWGWhe29eh8b6hFu/joSzbW+SjtQMqR3mxVdMhQVdJf2OYRNd9sPgHFkQ+FOPOTLeXg==}
+  aze-cli@0.8.0:
+    resolution: {integrity: sha512-mDK/J/LDfKvLHv/716tP6ZEhZIHnShoJETetTDhNR9uy2omGzUqKYDNomwEWluIlkL8rmR7wnnX0V/jZfH5+KA==}
     engines: {node: '>=24'}
     hasBin: true
 
 snapshots:
 
-  aze-cli@0.7.0: {}
+  aze-cli@0.8.0: {}
