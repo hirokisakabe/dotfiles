@@ -178,8 +178,6 @@ function flights() {
 }
 
 // --- Claude Code の使用量 (~/.claude/projects の transcript を集計) ---
-const BLOCK_MS = 5 * 60 * 60 * 1000;
-
 function claudeUsage() {
   const root = path.join(HOME, ".claude/projects");
   const since = Date.now() - 24 * 60 * 60 * 1000;
@@ -233,25 +231,6 @@ function claudeUsage() {
   const today = entries.filter((e) => e.ts >= startOfDay.getTime());
   const sum = (xs, k) => xs.reduce((s, e) => s + e[k], 0);
 
-  // 5 時間ブロック (ccusage と同じ考え方: 最初のメッセージの時刻を時単位で切り捨てて開始)
-  let block = null;
-  for (const e of entries) {
-    if (
-      !block ||
-      e.ts >= block.start + BLOCK_MS ||
-      e.ts - block.last >= BLOCK_MS
-    ) {
-      const start = new Date(e.ts);
-      start.setMinutes(0, 0, 0);
-      block = { start: start.getTime(), last: e.ts, tokens: 0, output: 0 };
-    }
-    block.last = e.ts;
-    block.tokens += e.tokens;
-    block.output += e.output;
-  }
-  const now = Date.now();
-  const activeBlock = block && now < block.start + BLOCK_MS ? block : null;
-
   return {
     today: {
       tokens: sum(today, "tokens"),
@@ -260,13 +239,32 @@ function claudeUsage() {
       sessions: new Set(today.map((e) => e.session)).size,
       messages: today.length,
     },
-    block: activeBlock && {
-      start: activeBlock.start,
-      end: activeBlock.start + BLOCK_MS,
-      tokens: activeBlock.tokens,
-      output: activeBlock.output,
-    },
+    limits: rateLimits(),
   };
+}
+
+// Claude Code の statusLine（packages/claude/.claude/statusline.sh）が書き出す
+// 公式の rate_limits を読む。resets_at / updated_at は epoch 秒。
+function rateLimits() {
+  try {
+    const j = JSON.parse(
+      fs.readFileSync(path.join(CACHE_DIR, "rate-limits.json"), "utf8"),
+    );
+    const w = (x) =>
+      x && x.used_percentage != null
+        ? {
+            pct: x.used_percentage,
+            resetsAt: x.resets_at ? x.resets_at * 1000 : null,
+          }
+        : null;
+    return {
+      sevenDay: w(j.seven_day),
+      fiveHour: w(j.five_hour),
+      updatedAt: j.updated_at ? j.updated_at * 1000 : null,
+    };
+  } catch {
+    return null;
+  }
 }
 
 // --- 動いている Claude Code セッション ---

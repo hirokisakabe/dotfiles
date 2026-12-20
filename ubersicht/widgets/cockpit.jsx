@@ -242,7 +242,15 @@ const Clock = ({ w, now }) => (
   </div>
 );
 
-// ---------- B: Claude Code メーター（5 時間枠） ----------
+// ---------- B: Claude Code メーター（7 日間の利用上限） ----------
+// 値は Claude Code の statusLine に渡される公式の rate_limits.seven_day。
+// 円弧が使用率、白抜きの丸い印が 7 日間のうち経過した時間の位置（印より弧が先なら使いすぎのペース）。
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const fmtLeft = (ms) => {
+  const h = Math.max(0, Math.floor(ms / 3600000));
+  return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h` : `${h}h`;
+};
+
 const Gauge = ({ c, now }) => {
   const S = 210,
     cx = S / 2,
@@ -250,9 +258,14 @@ const Gauge = ({ c, now }) => {
     r = 88;
   const FROM = -125,
     TO = 125;
-  const b = c && c.block;
-  const f = b ? clamp((now - b.start) / (b.end - b.start), 0, 1) : 0;
+  const lim = c && c.limits;
+  const w = lim && lim.sevenDay;
+  const f = w ? clamp(w.pct / 100, 0, 1) : 0;
   const pos = FROM + (TO - FROM) * f;
+  const elapsed =
+    w && w.resetsAt
+      ? clamp((now - (w.resetsAt - WEEK_MS)) / WEEK_MS, 0, 1)
+      : null;
   const ticks = [];
   for (let i = 0; i <= 10; i++) {
     const deg = FROM + ((TO - FROM) * i) / 10;
@@ -271,12 +284,14 @@ const Gauge = ({ c, now }) => {
       />,
     );
   }
-  const [nx, ny] = polar(cx, cy, r, pos);
-  const left = b ? Math.max(0, Math.round((b.end - now) / 60000)) : 0;
+  const [ex, ey] =
+    elapsed != null ? polar(cx, cy, r, FROM + (TO - FROM) * elapsed) : [0, 0];
+  const color = f >= 0.8 ? C.red : C.green;
+  const stale = lim && lim.updatedAt && now - lim.updatedAt > 60 * 60 * 1000;
   return (
     <div className="zone" style={{ width: 230, alignItems: "center" }}>
       <div className="label" style={{ alignSelf: "flex-start" }}>
-        <b>Claude Code</b> · 5h window
+        <b>Claude Code</b> · 7d limit
       </div>
       <div
         style={{ position: "relative", width: S, height: 190, marginTop: -4 }}
@@ -289,20 +304,20 @@ const Gauge = ({ c, now }) => {
             strokeWidth="6"
             strokeLinecap="round"
           />
-          {b && (
+          {w && (
             <path
               d={arc(cx, cy, r, FROM, pos)}
               fill="none"
-              stroke={C.green}
+              stroke={color}
               strokeWidth="6"
               strokeLinecap="round"
             />
           )}
           {ticks}
-          {b && (
+          {elapsed != null && (
             <circle
-              cx={nx}
-              cy={ny}
+              cx={ex}
+              cy={ey}
               r="5"
               fill="#fff"
               stroke={C.gold}
@@ -320,20 +335,21 @@ const Gauge = ({ c, now }) => {
           }}
         >
           <div style={{ fontSize: 34, fontWeight: 100, lineHeight: 1 }}>
-            {c ? fmtTokens(c.today.tokens) : "--"}
+            {w ? `${Math.round(w.pct)}%` : "--"}
           </div>
           <div className="label" style={{ marginTop: 4 }}>
-            Tokens today
+            Used this week
           </div>
           <div style={{ marginTop: 10, fontSize: 12 }}>
-            {b ? (
+            {w && w.resetsAt ? (
               <span>
-                <span className="muted">残り</span>{" "}
-                <b style={{ fontWeight: 500, color: C.green }}>{left}</b>
-                <span className="muted"> min</span>
+                <span className="muted">リセットまで</span>{" "}
+                <b style={{ fontWeight: 500, color: C.green }}>
+                  {fmtLeft(w.resetsAt - now)}
+                </b>
               </span>
             ) : (
-              <span className="muted">idle</span>
+              <span className="muted">no data</span>
             )}
           </div>
         </div>
@@ -351,9 +367,23 @@ const Gauge = ({ c, now }) => {
             letterSpacing: "0.02em",
           }}
         >
-          <span>{c ? c.today.sessions : "-"} ses</span>
-          <span>{b ? `${hhmm(b.start)}–${hhmm(b.end)}` : ""}</span>
-          <span>{c ? fmtTokens(c.today.output) : "-"} out</span>
+          <span>{c ? fmtTokens(c.today.tokens) : "-"} today</span>
+          <span>
+            {w && w.resetsAt
+              ? new Date(w.resetsAt).toLocaleString("ja-JP", {
+                  weekday: "short",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : ""}
+          </span>
+          <span>
+            {stale
+              ? `upd ${ago(lim.updatedAt, now)}`
+              : lim && lim.fiveHour
+                ? `5h ${Math.round(lim.fiveHour.pct)}%`
+                : ""}
+          </span>
         </div>
       </div>
     </div>
