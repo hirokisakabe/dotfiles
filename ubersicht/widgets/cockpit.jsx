@@ -1,6 +1,6 @@
 // 横長コックピット版ダッシュボード
 // 日産ノートの一体型ディスプレイ風: 横長 1 枚 / 円弧メーター / レーダー / 細い数字
-// 配色: 白地・緑・金（#D5B343）を少し・淡い青
+// 配色: 白地にグレースケール。赤は警報（震度 5 弱以上・津波・高負荷）だけに使う
 // データ収集は lib/dashboard-data.mjs（ネットワーク系はキャッシュ付き）
 import { run } from "uebersicht";
 
@@ -12,14 +12,14 @@ export const refreshFrequency = 60 * 1000;
 export const command = `PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin "$HOME/.local/share/mise/shims/node" "${SCRIPT}"`;
 
 const C = {
-  ink: "#2a2e2b",
-  muted: "#8a918b",
-  faint: "rgba(42, 46, 43, 0.10)",
-  green: "#2f7a4d",
-  greenMid: "rgba(47, 122, 77, 0.45)",
-  greenSoft: "rgba(47, 122, 77, 0.10)",
-  gold: "#D5B343",
-  sky: "#6f9fc4",
+  ink: "#3c3c3c",
+  muted: "#9a9a9a",
+  faint: "rgba(60, 60, 60, 0.08)",
+  green: "#6e6e6e",
+  greenMid: "rgba(60, 60, 60, 0.30)",
+  greenSoft: "rgba(60, 60, 60, 0.07)",
+  gold: "#8a8a8a",
+  sky: "#a2a2a2",
   red: "#c0563f",
 };
 
@@ -32,7 +32,7 @@ export const className = `
   box-sizing: border-box;
   padding: 18px 26px;
   border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(248,250,248,0.66));
+  background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(248,248,248,0.66));
   -webkit-backdrop-filter: blur(28px) saturate(1.4);
   box-shadow: 0 18px 50px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
   color: ${C.ink};
@@ -145,7 +145,7 @@ const shindoStyle = (raw) =>
 
 const Pulse = ({ on }) => (
   <svg width="8" height="8" style={{ marginRight: 6, verticalAlign: 0 }}>
-    <circle cx="4" cy="4" r="3" fill={on ? C.green : "#c9ccc8"}>
+    <circle cx="4" cy="4" r="3" fill={on ? C.green : "#c8c8c8"}>
       {on && (
         <animate
           attributeName="opacity"
@@ -387,7 +387,7 @@ const Radar = ({ f }) => {
           cx={cx}
           cy={cy}
           r={R}
-          fill="rgba(47,122,77,0.03)"
+          fill="rgba(30,30,30,0.03)"
           stroke={C.faint}
         />
         {[0.25, 0.5, 0.75].map((k) => (
