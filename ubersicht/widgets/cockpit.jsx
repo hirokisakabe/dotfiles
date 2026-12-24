@@ -1,29 +1,34 @@
 // 横長コックピット版ダッシュボード
 // 日産ノートの一体型ディスプレイ風: 横長 1 枚 / 円弧メーター / レーダー / 細い数字
-// 配色: 白地にグレースケール。赤は警報（震度 5 弱以上・津波・高負荷）だけに使う
+// 配色: 宇宙の映像に重ねる濃い半透明ガラス。白〜青灰＋琥珀。赤は警報（震度 5 弱以上・津波・高負荷）だけに使う
 // データ収集は lib/dashboard-data.mjs（ネットワーク系はキャッシュ付き）
+import { slowSvg } from "./lib/slow-svg";
 import { run } from "uebersicht";
 
 const SCRIPT =
   "$HOME/Library/Application Support/Übersicht/widgets/lib/dashboard-data.mjs";
+
+slowSvg();
 
 export const refreshFrequency = 60 * 1000;
 
 export const command = `PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin "$HOME/.local/share/mise/shims/node" "${SCRIPT}"`;
 
 const C = {
-  ink: "#3c3c3c",
-  muted: "#9a9a9a",
-  faint: "rgba(60, 60, 60, 0.08)",
-  green: "#6e6e6e",
-  greenMid: "rgba(60, 60, 60, 0.30)",
-  greenSoft: "rgba(60, 60, 60, 0.07)",
-  gold: "#8a8a8a",
-  sky: "#a2a2a2",
-  red: "#c0563f",
+  ink: "#e9eef3",
+  muted: "rgba(214, 224, 234, 0.62)",
+  faint: "rgba(214, 224, 234, 0.16)",
+  green: "#c3d0dc",
+  greenMid: "rgba(214, 224, 234, 0.45)",
+  greenSoft: "rgba(214, 224, 234, 0.12)",
+  gold: "#e3b565",
+  sky: "#9cc3e6",
+  red: "#e0644c",
+  dark: "#10151b",
 };
 
 export const className = `
+  z-index: 1;
   left: 50%;
   bottom: 36px;
   transform: translateX(-50%);
@@ -32,9 +37,9 @@ export const className = `
   box-sizing: border-box;
   padding: 18px 26px;
   border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(248,248,248,0.66));
+  background: linear-gradient(180deg, rgba(18,24,32,0.62), rgba(8,11,16,0.74));
   -webkit-backdrop-filter: blur(28px) saturate(1.4);
-  box-shadow: 0 18px 50px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(214,224,234,0.10), inset 0 1px 0 rgba(255,255,255,0.14);
   color: ${C.ink};
   font-family: -apple-system, "SF Pro Display", "Hiragino Sans", sans-serif;
   font-size: 12px;
@@ -140,12 +145,12 @@ const shindoStyle = (raw) =>
   raw >= 45
     ? { background: C.red, color: "#fff" }
     : raw >= 30
-      ? { background: C.gold, color: "#fff" }
+      ? { background: C.gold, color: C.dark }
       : { background: C.greenSoft, color: C.green };
 
 const Pulse = ({ on }) => (
   <svg width="8" height="8" style={{ marginRight: 6, verticalAlign: 0 }}>
-    <circle cx="4" cy="4" r="3" fill={on ? C.green : "#c8c8c8"}>
+    <circle cx="4" cy="4" r="3" fill={on ? C.gold : C.greenMid}>
       {on && (
         <animate
           attributeName="opacity"
@@ -319,7 +324,7 @@ const Gauge = ({ c, now }) => {
               cx={ex}
               cy={ey}
               r="5"
-              fill="#fff"
+              fill={C.dark}
               stroke={C.gold}
               strokeWidth="2.5"
             />
@@ -417,7 +422,7 @@ const Radar = ({ f }) => {
           cx={cx}
           cy={cy}
           r={R}
-          fill="rgba(30,30,30,0.03)"
+          fill="rgba(0,0,0,0.22)"
           stroke={C.faint}
         />
         {[0.25, 0.5, 0.75].map((k) => (
