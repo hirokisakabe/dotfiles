@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-PACKAGES := zsh vim wezterm git starship yazi bat tig lazygit claude gh-dash mise npm pnpm uv atuin
+PACKAGES := zsh vim wezterm git starship yazi bat tig lazygit claude gh-dash mise npm pnpm uv atuin keyboard
 
 # owner/repo:skill-name または owner/repo:path/to/skill で指定する。
 AGENT_SKILLS := \

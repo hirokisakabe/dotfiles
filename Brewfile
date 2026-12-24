@@ -67,6 +67,7 @@ cask "logi-options+"
 cask "deepl"
 cask "lulu"
 cask "ubersicht"
+cask "azookey"
 
 # --- Fonts ---
 cask "font-hackgen-nerd"
