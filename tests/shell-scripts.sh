@@ -20,6 +20,31 @@ assert_contains() {
   case "$1" in *"$2"*) ;; *) fail "expected output to contain: $2" ;; esac
 }
 
+test_claude_presence() {
+  local script presence_bin output
+  script="$repo_root/packages/claude/.claude/presence.sh"
+  presence_bin="$test_root/presence-bin"
+  mkdir -p "$presence_bin"
+  cat >"$presence_bin/ioreg" <<'EOF'
+#!/usr/bin/env bash
+case "$*" in
+  *HIDIdleTime*) [ -z "${FAKE_IDLE:-}" ] || echo "  |   \"HIDIdleTime\" = ${FAKE_IDLE}000000000" ;;
+  *) echo "    \"IOConsoleLocked\" = ${FAKE_LOCKED:-No}" ;;
+esac
+EOF
+  chmod +x "$presence_bin/ioreg"
+
+  output=$(FAKE_IDLE=299 PATH="$presence_bin:$PATH" "$script" hook)
+  [ -z "$output" ] || fail 'presence hook should stay silent while the user is present'
+  output=$(PATH="$presence_bin:$PATH" "$script" hook)
+  [ -z "$output" ] || fail 'presence hook should stay silent when idle time is unavailable'
+  output=$(FAKE_IDLE=300 PATH="$presence_bin:$PATH" "$script" hook)
+  printf '%s' "$output" | python3 -m json.tool >/dev/null || fail 'presence hook should print valid JSON'
+  assert_contains "$output" '"permissionDecision":"deny"'
+  output=$(FAKE_IDLE=0 FAKE_LOCKED=Yes PATH="$presence_bin:$PATH" "$script" hook)
+  assert_contains "$output" '画面がロックされています'
+}
+
 test_skills_install() {
   local home output
   home="$test_root/skills-home"
@@ -160,6 +185,7 @@ EOF
   rm -f "$bin_dir/defaults" "$bin_dir/killall"
 }
 
+test_claude_presence
 test_skills_install
 test_doctor
 test_macos_defaults
