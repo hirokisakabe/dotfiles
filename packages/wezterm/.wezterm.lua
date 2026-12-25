@@ -32,6 +32,7 @@ config.window_frame = {
 
 config.use_fancy_tab_bar = true
 config.show_new_tab_button_in_tab_bar = false
+config.tab_max_width = 60
 config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
 config.window_padding = {
   left = 16,
@@ -136,13 +137,24 @@ wezterm.on('open-uri', function(window, pane, uri)
   end
 end)
 
+-- Claude Code は「状態を示す記号 + 半角スペース + セッション名」をタイトルに設定する。
+-- 記号は状態で変わる（◐ ◑ ✳ など）ため、U+2000〜U+2FFF の 1 文字かどうかで判定する
+local function is_claude_title(title)
+  return title:match('^\xe2[\x80-\xbf][\x80-\xbf] .') ~= nil
+end
+
 wezterm.on('format-tab-title', function(tab, tabs, panes, tab_config, hover, max_width)
   local pane = tab.active_pane
   local title = pane.title
   local cwd = pane.current_working_dir
   if cwd then
     local path = cwd.file_path or tostring(cwd)
-    title = path:match('([^/]+)/?$') or title
+    local dir = path:match('([^/]+)/?$')
+    if dir and is_claude_title(title) then
+      title = dir .. ' - ' .. title
+    else
+      title = dir or title
+    end
   end
 
   title = wezterm.truncate_right(title, max_width - 6)
