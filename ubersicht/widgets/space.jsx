@@ -1,6 +1,7 @@
 // cockpit の「窓の外」。シーンは lib/scenes/ にある
 // 画面下の名前をクリックすると切り替わる。AUTO は時間帯に合わせて変わる
 import { run } from "uebersicht";
+import { watchCovered } from "./lib/covered";
 import blackhole from "./lib/scenes/blackhole";
 import earth from "./lib/scenes/earth";
 import galaxy from "./lib/scenes/galaxy";
@@ -34,6 +35,8 @@ const byTime = () => {
 const FILE = '"$HOME/Library/Caches/uebersicht-dashboard/scene"';
 const ISS_URL = "https://api.wheretheiss.at/v1/satellites/25544";
 const shared = { iss: null };
+
+watchCovered();
 
 export const refreshFrequency = 10 * 1000;
 

@@ -2,13 +2,10 @@
 // 日産ノートの一体型ディスプレイ風: 横長 1 枚 / 円弧メーター / レーダー / 細い数字
 // 配色: 宇宙の映像に重ねる濃い半透明ガラス。白〜青灰＋琥珀。赤は警報（震度 5 弱以上・津波・高負荷）だけに使う
 // データ収集は lib/dashboard-data.mjs（ネットワーク系はキャッシュ付き）
-import { slowSvg } from "./lib/slow-svg";
 import { run } from "uebersicht";
 
 const SCRIPT =
   "$HOME/Library/Application Support/Übersicht/widgets/lib/dashboard-data.mjs";
-
-slowSvg();
 
 export const refreshFrequency = 60 * 1000;
 
@@ -29,6 +26,16 @@ const C = {
 
 export const className = `
   z-index: 1;
+
+  /* SVG の <animate> は毎秒 60 回描き直されて重いので、合成だけで動く CSS アニメーションにする */
+  .beat, .sweep, .ripple { will-change: transform, opacity; animation-play-state: var(--ck-play, running) !important; }
+  .beat { animation: beat 2.4s ease-in-out infinite; }
+  .sweep { position: absolute; left: 0; top: 0; animation: sweep 8s linear infinite; }
+  .ripple { position: absolute; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid ${C.gold}; animation: ripple 3s linear infinite; }
+  @keyframes beat { 50% { opacity: 0.25; } }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  @keyframes ripple { from { transform: scale(0.3); opacity: 0.8; } to { transform: scale(1); opacity: 0; } }
+
   left: 50%;
   bottom: 36px;
   transform: translateX(-50%);
@@ -149,17 +156,13 @@ const shindoStyle = (raw) =>
       : { background: C.greenSoft, color: C.green };
 
 const Pulse = ({ on }) => (
-  <svg width="8" height="8" style={{ marginRight: 6, verticalAlign: 0 }}>
-    <circle cx="4" cy="4" r="3" fill={on ? C.gold : C.greenMid}>
-      {on && (
-        <animate
-          attributeName="opacity"
-          values="1;0.25;1"
-          dur="2.4s"
-          repeatCount="indefinite"
-        />
-      )}
-    </circle>
+  <svg
+    width="8"
+    height="8"
+    className={on ? "beat" : ""}
+    style={{ marginRight: 6, verticalAlign: 0 }}
+  >
+    <circle cx="4" cy="4" r="3" fill={on ? C.gold : C.greenMid} />
   </svg>
 );
 
@@ -411,45 +414,78 @@ const Radar = ({ f }) => {
       >
         <b>Airspace</b> · {range}km · {f ? f.count : "-"} aircraft
       </div>
-      <svg width={S} height={S} style={{ marginTop: 8, alignSelf: "center" }}>
-        <defs>
-          <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor={C.green} stopOpacity="0" />
-            <stop offset="1" stopColor={C.green} stopOpacity="0.22" />
-          </linearGradient>
-        </defs>
-        <circle
-          cx={cx}
-          cy={cy}
-          r={R}
-          fill="rgba(0,0,0,0.22)"
-          stroke={C.faint}
-        />
-        {[0.25, 0.5, 0.75].map((k) => (
+      <div
+        style={{
+          position: "relative",
+          width: S,
+          height: S,
+          marginTop: 8,
+          alignSelf: "center",
+        }}
+      >
+        <svg width={S} height={S}>
           <circle
-            key={k}
             cx={cx}
             cy={cy}
-            r={R * k}
-            fill="none"
+            r={R}
+            fill="rgba(0,0,0,0.22)"
             stroke={C.faint}
-            strokeDasharray={k === 0.5 ? "" : "2 3"}
           />
-        ))}
-        <line x1={cx - R} y1={cy} x2={cx + R} y2={cy} stroke={C.faint} />
-        <line x1={cx} y1={cy - R} x2={cx} y2={cy + R} stroke={C.faint} />
-        <text
-          x={cx}
-          y={cy - R + 11}
-          textAnchor="middle"
-          fontSize="8.5"
-          fill={C.muted}
-          letterSpacing="1"
-        >
-          N
-        </text>
-        {/* スキャン線 */}
-        <g>
+          {[0.25, 0.5, 0.75].map((k) => (
+            <circle
+              key={k}
+              cx={cx}
+              cy={cy}
+              r={R * k}
+              fill="none"
+              stroke={C.faint}
+              strokeDasharray={k === 0.5 ? "" : "2 3"}
+            />
+          ))}
+          <line x1={cx - R} y1={cy} x2={cx + R} y2={cy} stroke={C.faint} />
+          <line x1={cx} y1={cy - R} x2={cx} y2={cy + R} stroke={C.faint} />
+          <text
+            x={cx}
+            y={cy - R + 11}
+            textAnchor="middle"
+            fontSize="8.5"
+            fill={C.muted}
+            letterSpacing="1"
+          >
+            N
+          </text>
+          {/* 福井市 */}
+          <circle cx={cx} cy={cy} r="3" fill={C.gold} />
+          {/* 飛行機 */}
+          {planes.map((p) => {
+            const x = cx + (p.x / range) * R;
+            const y = cy - (p.y / range) * R;
+            return (
+              <g key={p.callsign}>
+                <path
+                  d={`M ${x} ${y - 5} L ${x + 3.5} ${y + 4} L ${x} ${y + 2} L ${x - 3.5} ${y + 4} Z`}
+                  fill={C.sky}
+                  transform={`rotate(${p.heading || 0} ${x} ${y})`}
+                />
+                <text x={x + 7} y={y - 3} fontSize="8.5" fill={C.ink}>
+                  {p.callsign}
+                </text>
+                <text x={x + 7} y={y + 7} fontSize="8" fill={C.muted}>
+                  {p.altitude != null
+                    ? `${(p.altitude / 1000).toFixed(1)}km`
+                    : ""}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        <svg className="sweep" width={S} height={S}>
+          <defs>
+            <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor={C.green} stopOpacity="0" />
+              <stop offset="1" stopColor={C.green} stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
           <path
             d={`M ${cx} ${cy} L ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${polar(cx, cy, R, 40)[0]} ${polar(cx, cy, R, 40)[1]} Z`}
             fill="url(#sweep)"
@@ -462,54 +498,9 @@ const Radar = ({ f }) => {
             stroke={C.green}
             strokeOpacity="0.5"
           />
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            from={`0 ${cx} ${cy}`}
-            to={`360 ${cx} ${cy}`}
-            dur="8s"
-            repeatCount="indefinite"
-          />
-        </g>
-        {/* 福井市 */}
-        <circle cx={cx} cy={cy} r="3" fill={C.gold} />
-        <circle cx={cx} cy={cy} r="3" fill="none" stroke={C.gold}>
-          <animate
-            attributeName="r"
-            values="3;10"
-            dur="3s"
-            repeatCount="indefinite"
-          />
-          <animate
-            attributeName="opacity"
-            values="0.8;0"
-            dur="3s"
-            repeatCount="indefinite"
-          />
-        </circle>
-        {/* 飛行機 */}
-        {planes.map((p) => {
-          const x = cx + (p.x / range) * R;
-          const y = cy - (p.y / range) * R;
-          return (
-            <g key={p.callsign}>
-              <path
-                d={`M ${x} ${y - 5} L ${x + 3.5} ${y + 4} L ${x} ${y + 2} L ${x - 3.5} ${y + 4} Z`}
-                fill={C.sky}
-                transform={`rotate(${p.heading || 0} ${x} ${y})`}
-              />
-              <text x={x + 7} y={y - 3} fontSize="8.5" fill={C.ink}>
-                {p.callsign}
-              </text>
-              <text x={x + 7} y={y + 7} fontSize="8" fill={C.muted}>
-                {p.altitude != null
-                  ? `${(p.altitude / 1000).toFixed(1)}km`
-                  : ""}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+        </svg>
+        <div className="ripple" style={{ left: cx - 10, top: cy - 10 }} />
+      </div>
     </div>
   );
 };

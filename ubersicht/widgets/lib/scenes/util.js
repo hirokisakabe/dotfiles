@@ -82,7 +82,9 @@ export const fullscreen = (gl, frag) => {
 
 export const loop = (fps, frame) => {
   frame();
-  const id = setInterval(frame, 1000 / fps);
+  const id = setInterval(() => {
+    if (!document.hidden && !window.__covered) frame();
+  }, 1000 / fps);
   return () => clearInterval(id);
 };
 
