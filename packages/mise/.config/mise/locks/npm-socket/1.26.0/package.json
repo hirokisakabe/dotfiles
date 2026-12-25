@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "neon": "9.15.5"
+    "socket": "1.26.0"
   }
 }

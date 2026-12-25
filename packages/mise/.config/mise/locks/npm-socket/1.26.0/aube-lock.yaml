@@ -1,0 +1,381 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      socket:
+        specifier: 1.26.0
+        version: 1.26.0
+
+packages:
+
+  '@socketsecurity/socket-patch-android-arm64@5.1.0':
+    resolution: {integrity: sha512-tbPpTxtc1vhd733DmChU1g5nCwceECUbWXHQdQDILsGPIql1Ci8MInE42kX5iXoYFTfNu0pwmmivW5AiShYAbQ==}
+    cpu: [arm64]
+    os: [android]
+
+  '@socketsecurity/socket-patch-darwin-arm64@5.1.0':
+    resolution: {integrity: sha512-oe44EYn2qFIHVVSwAXkql5Sn6FaAHsmLHfxaKj+dH2AVBNLuCYSFKQoMnH09mlHZSPKrQ083Bo4CMG1PTmTbmg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@socketsecurity/socket-patch-darwin-x64@5.1.0':
+    resolution: {integrity: sha512-WLe1P3oPvh1LkUzHVe3y1nvdID0huFQfitefy+gu/16Q0T7vqI1L9D+QesbgIfieJ+cXvFPf7mp/NtBBQ1fgnQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@socketsecurity/socket-patch-linux-arm-gnu@5.1.0':
+    resolution: {integrity: sha512-QSX02/q6Y+g+1PW3HnlMFXK98vOtKW9tqIqvIVhnX3sSrKCmIk+Ao5gbFWn3YSnqFkKfmc6nJFkVI1ojPLlpcw==}
+    cpu: [arm]
+    os: [linux]
+    libc: [glibc]
+
+  '@socketsecurity/socket-patch-linux-arm-musl@5.1.0':
+    resolution: {integrity: sha512-3uv3l6CT0DM3TpedHYr5+9ZU+zdR+ck58ovYu4PeNLTN9hB33LyTOTL3xIQgUw3Q4EWWsBqIsihArqtRD0rwCQ==}
+    cpu: [arm]
+    os: [linux]
+    libc: [musl]
+
+  '@socketsecurity/socket-patch-linux-arm64-gnu@5.1.0':
+    resolution: {integrity: sha512-CDcLZtWDiqQf7CXI9DDdVtDcVPEqBAnizfWbxKBO5Rr1LSbINgEO3Kui5dvEfbaBl9/EYi9ZxyoxqNMbZlQ6Ww==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@socketsecurity/socket-patch-linux-arm64-musl@5.1.0':
+    resolution: {integrity: sha512-dBU9XY1HPyPayzkjJKG0UbkmCuEDJPzzL4UDtwTgFZ9rMt/VrQrN1rd56AeC86gdHMACF6ToTF+zzSK+cb/k6A==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@socketsecurity/socket-patch-linux-ia32-gnu@5.1.0':
+    resolution: {integrity: sha512-zWbbHVHA4/IklIvJNM5B1gZ0H9J1NV/xXdqnRR0iVkFN3rESTENqXV9S5R0xTUilb/B//IvRsjzt5lvwUBVP2g==}
+    cpu: [ia32]
+    os: [linux]
+    libc: [glibc]
+
+  '@socketsecurity/socket-patch-linux-ia32-musl@5.1.0':
+    resolution: {integrity: sha512-7QMY0UqwOW6XWSfGtqVFfqplxQkFPTDkhr1Znn2q1cGXvg8o1EkSQA984fsRcYOFNSqxxtqHshXAdV2873fbLw==}
+    cpu: [ia32]
+    os: [linux]
+    libc: [musl]
+
+  '@socketsecurity/socket-patch-linux-x64-gnu@5.1.0':
+    resolution: {integrity: sha512-Hi7YixFi5rUyqoZK1pER2XQLJ02prFtLSy7Ux0rhk3PK2DkyS5HeYfNcDgd2bep/zslQJ74CEPub6MZfoctYUA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@socketsecurity/socket-patch-linux-x64-musl@5.1.0':
+    resolution: {integrity: sha512-SxNU9UR2/zXLzCoztKqJkG5slb34SPDl3kdED7oorV1u3jeJZwSGGFhVOeKq+nyHCKLIhHiGAYK+uzh5HHUmuQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@socketsecurity/socket-patch-win32-arm64@5.1.0':
+    resolution: {integrity: sha512-fUphZw30HZJ2heZx8p/XGw/3I49L6rKRtWlUw+IxWLfW+trvG2EPYVtng1sV8526xo7zIjFnneCSjWuDHlbjDw==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@socketsecurity/socket-patch-win32-ia32@5.1.0':
+    resolution: {integrity: sha512-X/nPUrexFFKacAw1YFWAXxXnOR+MELj4S/r3z5wKxJ08FCe8P9xtpDxdZQCZSZo3+HE0PhR3hhjK5RURCGwFvg==}
+    cpu: [ia32]
+    os: [win32]
+
+  '@socketsecurity/socket-patch-win32-x64@5.1.0':
+    resolution: {integrity: sha512-fXIhTK7JAvqXcePgfhqvpOp40IN/shW0p38eMz4p/byvjcwNHRUCodResc8jG23SIj8ye3DLKUToenjmu924GQ==}
+    cpu: [x64]
+    os: [win32]
+
+  '@socketsecurity/socket-patch@5.1.0':
+    resolution: {integrity: sha512-eYWKpLE7NQlqJWARe7opYSc2pKDNir5t8jaU/tZkBwxllpOn8wp/df+Hq90L/LhyvpOf7nBRnPocrSSrjGzN/g==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+
+  asynckit@0.4.0:
+    resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
+
+  call-bind-apply-helpers@1.0.2:
+    resolution: {integrity: sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==}
+    engines: {node: '>= 0.4'}
+
+  combined-stream@1.0.8:
+    resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
+    engines: {node: '>= 0.8'}
+
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
+    engines: {node: '>= 8'}
+
+  delayed-stream@1.0.0:
+    resolution: {integrity: sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==}
+    engines: {node: '>=0.4.0'}
+
+  dunder-proto@1.0.1:
+    resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
+    engines: {node: '>= 0.4'}
+
+  es-define-property@1.0.1:
+    resolution: {integrity: sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==}
+    engines: {node: '>= 0.4'}
+
+  es-errors@1.3.0:
+    resolution: {integrity: sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==}
+    engines: {node: '>= 0.4'}
+
+  es-object-atoms@1.1.2:
+    resolution: {integrity: sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==}
+    engines: {node: '>= 0.4'}
+
+  es-set-tostringtag@2.1.0:
+    resolution: {integrity: sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==}
+    engines: {node: '>= 0.4'}
+
+  form-data@4.0.6:
+    resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
+    engines: {node: '>= 6'}
+
+  function-bind@1.1.2:
+    resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
+
+  get-intrinsic@1.3.0:
+    resolution: {integrity: sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==}
+    engines: {node: '>= 0.4'}
+
+  get-proto@1.0.1:
+    resolution: {integrity: sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==}
+    engines: {node: '>= 0.4'}
+
+  gopd@1.2.0:
+    resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
+    engines: {node: '>= 0.4'}
+
+  has-symbols@1.1.0:
+    resolution: {integrity: sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==}
+    engines: {node: '>= 0.4'}
+
+  has-tostringtag@1.0.2:
+    resolution: {integrity: sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==}
+    engines: {node: '>= 0.4'}
+
+  hasown@2.0.4:
+    resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
+    engines: {node: '>= 0.4'}
+
+  isexe@2.0.0:
+    resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
+
+  math-intrinsics@1.1.0:
+    resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
+    engines: {node: '>= 0.4'}
+
+  mime-db@1.52.0:
+    resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
+    engines: {node: '>= 0.6'}
+
+  mime-types@2.1.35:
+    resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
+    engines: {node: '>= 0.6'}
+
+  path-key@3.1.1:
+    resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
+    engines: {node: '>=8'}
+
+  shebang-command@2.0.0:
+    resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
+    engines: {node: '>=8'}
+
+  shebang-regex@3.0.0:
+    resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
+    engines: {node: '>=8'}
+
+  socket@1.26.0:
+    resolution: {integrity: sha512-wxQRPPFKkA7gnTgRvMDdAcal+/Ydvkc44sIHR2Mf1WNitfe/qbgmgOZ1bqFIb/QiSNcldG7A4NWSNvJdu0NIxA==}
+    engines: {node: '>=18.20.8', pnpm: '>=12.23.0'}
+    hasBin: true
+
+  which@2.0.2:
+    resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
+    engines: {node: '>= 8'}
+    hasBin: true
+
+  zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
+
+snapshots:
+
+  '@socketsecurity/socket-patch-android-arm64@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-darwin-arm64@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-darwin-x64@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-arm-gnu@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-arm-musl@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-arm64-gnu@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-arm64-musl@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-ia32-gnu@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-ia32-musl@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-x64-gnu@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-linux-x64-musl@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-win32-arm64@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-win32-ia32@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch-win32-x64@5.1.0':
+    optional: true
+
+  '@socketsecurity/socket-patch@5.1.0':
+    dependencies:
+      zod: 4.6.6
+    optionalDependencies:
+      '@socketsecurity/socket-patch-android-arm64': 5.1.0
+      '@socketsecurity/socket-patch-darwin-arm64': 5.1.0
+      '@socketsecurity/socket-patch-darwin-x64': 5.1.0
+      '@socketsecurity/socket-patch-linux-arm-gnu': 5.1.0
+      '@socketsecurity/socket-patch-linux-arm-musl': 5.1.0
+      '@socketsecurity/socket-patch-linux-arm64-gnu': 5.1.0
+      '@socketsecurity/socket-patch-linux-arm64-musl': 5.1.0
+      '@socketsecurity/socket-patch-linux-ia32-gnu': 5.1.0
+      '@socketsecurity/socket-patch-linux-ia32-musl': 5.1.0
+      '@socketsecurity/socket-patch-linux-x64-gnu': 5.1.0
+      '@socketsecurity/socket-patch-linux-x64-musl': 5.1.0
+      '@socketsecurity/socket-patch-win32-arm64': 5.1.0
+      '@socketsecurity/socket-patch-win32-ia32': 5.1.0
+      '@socketsecurity/socket-patch-win32-x64': 5.1.0
+
+  asynckit@0.4.0: {}
+
+  call-bind-apply-helpers@1.0.2:
+    dependencies:
+      es-errors: 1.3.0
+      function-bind: 1.1.2
+
+  combined-stream@1.0.8:
+    dependencies:
+      delayed-stream: 1.0.0
+
+  cross-spawn@7.1.2:
+    dependencies:
+      path-key: 3.1.1
+      shebang-command: 2.0.0
+      which: 2.0.2
+
+  delayed-stream@1.0.0: {}
+
+  dunder-proto@1.0.1:
+    dependencies:
+      call-bind-apply-helpers: 1.0.2
+      es-errors: 1.3.0
+      gopd: 1.2.0
+
+  es-define-property@1.0.1: {}
+
+  es-errors@1.3.0: {}
+
+  es-object-atoms@1.1.2:
+    dependencies:
+      es-errors: 1.3.0
+
+  es-set-tostringtag@2.1.0:
+    dependencies:
+      es-errors: 1.3.0
+      get-intrinsic: 1.3.0
+      has-tostringtag: 1.0.2
+      hasown: 2.0.4
+
+  form-data@4.0.6:
+    dependencies:
+      asynckit: 0.4.0
+      combined-stream: 1.0.8
+      es-set-tostringtag: 2.1.0
+      hasown: 2.0.4
+      mime-types: 2.1.35
+
+  function-bind@1.1.2: {}
+
+  get-intrinsic@1.3.0:
+    dependencies:
+      call-bind-apply-helpers: 1.0.2
+      es-define-property: 1.0.1
+      es-errors: 1.3.0
+      es-object-atoms: 1.1.2
+      function-bind: 1.1.2
+      get-proto: 1.0.1
+      gopd: 1.2.0
+      has-symbols: 1.1.0
+      hasown: 2.0.4
+      math-intrinsics: 1.1.0
+
+  get-proto@1.0.1:
+    dependencies:
+      dunder-proto: 1.0.1
+      es-object-atoms: 1.1.2
+
+  gopd@1.2.0: {}
+
+  has-symbols@1.1.0: {}
+
+  has-tostringtag@1.0.2:
+    dependencies:
+      has-symbols: 1.1.0
+
+  hasown@2.0.4:
+    dependencies:
+      function-bind: 1.1.2
+
+  isexe@2.0.0: {}
+
+  math-intrinsics@1.1.0: {}
+
+  mime-db@1.52.0: {}
+
+  mime-types@2.1.35:
+    dependencies:
+      mime-db: 1.52.0
+
+  path-key@3.1.1: {}
+
+  shebang-command@2.0.0:
+    dependencies:
+      shebang-regex: 3.0.0
+
+  shebang-regex@3.0.0: {}
+
+  socket@1.26.0:
+    dependencies:
+      '@socketsecurity/socket-patch': 5.1.0
+      cross-spawn: 7.1.2
+      form-data: 4.0.6
+
+  which@2.0.2:
+    dependencies:
+      isexe: 2.0.0
+
+  zod@4.6.6: {}

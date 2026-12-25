@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       neon:
-        specifier: 9.15.5
-        version: 9.15.5(hono@4.13.24)
+        specifier: 9.23.0
+        version: 9.23.0(hono@4.13.28)
 
 packages:
 
@@ -195,8 +195,8 @@ packages:
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
     engines: {node: '>=18.0.0'}
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.10':
+    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
 
   '@lukeed/csprng@1.1.0':
     resolution: {integrity: sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==}
@@ -292,25 +292,28 @@ packages:
     resolution: {integrity: sha512-WrOw/bcXm0f9qHkumlT1QlArXSTWqaY9sunsDpOk+yCCorCKMxvWT/a3xko4EYHVdeZoh00yI2TydXn6eyICDA==}
     engines: {node: '>= 10'}
 
-  '@neon/config-runtime@1.14.11':
-    resolution: {integrity: sha512-vLeiuzhh4LKyRAN7Fz5gXIGcjZv16RW2GNFnIplpCFkQsseLgce1ZNhkDxFq9cxxdTpddVwvXRkKpJsvSvh7dg==}
+  '@neon/config-runtime@1.18.0':
+    resolution: {integrity: sha512-/sWOQ4UU5VwUJM3cLs6yzGHLbxM7qwOccHT9o5ox/AY1Myhh2p7aDYwQL8+nK+1yK+h68+KO24ARVnj8c5gSiw==}
     engines: {node: '>=20.19.0'}
 
-  '@neon/config@1.14.20':
-    resolution: {integrity: sha512-ttSF9BmUfEgnDdRuLm2bWYD27/+myvGODfjtKFxcxaK19fimIRKzF+KAFQkZTsx5yHTLMC2XJwwSsXZHOk/GEA==}
+  '@neon/config@1.19.0':
+    resolution: {integrity: sha512-zGQy1v77KR0P48LiBmIw1tMEM1+LTDs7vtPxegyHipxRyvyaSr6W52N0x9FbooAKYshyr4azXhwKerdd36hGTw==}
     engines: {node: '>=20.19.0'}
 
-  '@neon/realtime@0.2.3':
-    resolution: {integrity: sha512-i9J0vYuf7/cAjU1cilt/rxRKgXBBVq9wZLacSwvWCPIab8IdcfSaYKvY59VRrw3mA7L/ViBNX/bV9Gs2kaQdRA==}
+  '@neon/realtime@0.3.0':
+    resolution: {integrity: sha512-Fco1U7DGa+buypzv3srjcLhTQEZ/DxMGhmdSbH6YJQZAHO98FJe0BJjtXpvLxECF3FKR2iATb8vH6BbPY0zmzA==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
+      hono: ^4.7.8
       ws: ^8.21.2
     peerDependenciesMeta:
+      hono:
+        optional: true
       ws:
         optional: true
 
-  '@neon/sdk@7.23.1':
-    resolution: {integrity: sha512-9apiotTOJT0Gc+TZBLmfSlABsw56nLzhhIKD4cqVL3hMqqM3KVwx5RZEE3IkQ7JU6BqEzR5FJgIZ1urj+dyVFg==}
+  '@neon/sdk@8.0.1':
+    resolution: {integrity: sha512-p6NuBiUFuGB0oeSVQpYunOEAQgKDPVCp4B+zkF2plvHKRPt878hoTHMoqbr9nitgxlkE60qdowmDUQ3gq84Ngg==}
     engines: {node: '>=20.19.0'}
 
   '@rollup/pluginutils@5.6.1':
@@ -342,8 +345,8 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@vercel/nft@1.11.22':
-    resolution: {integrity: sha512-dq1LzcwXr7W9r8JRRf+3lbsmo4MIH7BbHZd0iI89kqrYaDxiwLtPy/zeu14KPxOgCM6NY4BASle1vQ0IvSLlxg==}
+  '@vercel/nft@1.11.23':
+    resolution: {integrity: sha512-EO1PceB3+TCx/DC6hWkfLzBuFN+ng3WVxvCvO/TmbePYDoDOFw0/izN7gAoIeVikwTEsXA7dqRplsLdHfJ12Gw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -402,8 +405,8 @@ packages:
   bindings@1.5.0:
     resolution: {integrity: sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==}
 
-  brace-expansion@5.1.4:
-    resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   buffer@6.0.3:
@@ -535,8 +538,8 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  hono@4.13.24:
-    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
+  hono@4.13.28:
+    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
 
   https-proxy-agent@7.0.6:
@@ -600,12 +603,12 @@ packages:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
     engines: {node: '>=6'}
 
-  lru-cache@11.6.0:
-    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
+  lru-cache@11.6.6:
+    resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
     engines: {node: 20 || >=22}
 
-  minimatch@11.0.12:
-    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
+  minimatch@11.0.22:
+    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
     engines: {node: 20 || >=22}
 
   minipass@7.1.3:
@@ -619,8 +622,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  neon@9.15.5:
-    resolution: {integrity: sha512-e+e61ryDGXcnDGuIuL8nC6QDHH/BziOQ51/t5GJQ1kciZJazH3s8uj+k55lgw5wxJn0C1jnDWFBp3gx9PgKmYg==}
+  neon@9.23.0:
+    resolution: {integrity: sha512-xc5c145LnI8E3dGh2kysb/kxbTeo7O2jryKRZQ3M3GbWsOrnq+CPCy2OEICP0nFTjVq70hg6Pj0pmcsCcOWJWA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -844,8 +847,8 @@ packages:
     resolution: {integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==}
     engines: {node: '>=10'}
 
-  ws@8.23.2:
-    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -994,9 +997,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@hono/node-server@2.0.4(hono@4.13.24)':
+  '@hono/node-server@2.0.4(hono@4.13.28)':
     dependencies:
-      hono: 4.13.24
+      hono: 4.13.28
 
   '@iarna/toml@2.2.5': {}
 
@@ -1004,7 +1007,7 @@ snapshots:
     dependencies:
       minipass: 7.1.3
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.10': {}
 
   '@lukeed/csprng@1.1.0': {}
 
@@ -1077,10 +1080,10 @@ snapshots:
       '@napi-rs/keyring-win32-x64-msvc': 1.3.0
     optional: true
 
-  '@neon/config-runtime@1.14.11':
+  '@neon/config-runtime@1.18.0':
     dependencies:
-      '@neon/config': 1.14.20
-      '@vercel/nft': 1.11.22
+      '@neon/config': 1.19.0
+      '@vercel/nft': 1.11.23
       esbuild: 0.28.1
       fflate: 0.8.4
     transitivePeerDependencies:
@@ -1088,20 +1091,21 @@ snapshots:
       - rollup
       - supports-color
 
-  '@neon/config@1.14.20':
+  '@neon/config@1.19.0':
     dependencies:
-      '@neon/sdk': 7.23.1
+      '@neon/sdk': 8.0.1
       jiti: 2.7.0
       zod: 4.6.7
 
-  '@neon/realtime@0.2.3(ws@8.23.2)':
+  '@neon/realtime@0.3.0(hono@4.13.28)(ws@8.23.4)':
     dependencies:
       base64-js: 1.5.1
       postgres-array: 3.0.4
     optionalDependencies:
-      ws: 8.23.2
+      hono: 4.13.28
+      ws: 8.23.4
 
-  '@neon/sdk@7.23.1': {}
+  '@neon/sdk@8.0.1': {}
 
   '@rollup/pluginutils@5.6.1':
     dependencies:
@@ -1137,7 +1141,7 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@vercel/nft@1.11.22':
+  '@vercel/nft@1.11.23':
     dependencies:
       '@mapbox/node-pre-gyp': 2.0.3
       '@rollup/pluginutils': 5.6.1
@@ -1202,7 +1206,7 @@ snapshots:
     dependencies:
       file-uri-to-path: 1.0.0
 
-  brace-expansion@5.1.4:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -1337,13 +1341,13 @@ snapshots:
 
   glob@14.0.9:
     dependencies:
-      minimatch: 11.0.12
+      minimatch: 11.0.22
       minipass: 7.1.3
       path-scurry: 3.0.3
 
   graceful-fs@4.2.12: {}
 
-  hono@4.13.24: {}
+  hono@4.13.28: {}
 
   https-proxy-agent@7.0.6:
     dependencies:
@@ -1386,12 +1390,12 @@ snapshots:
 
   kleur@3.0.3: {}
 
-  lru-cache@11.6.0: {}
+  lru-cache@11.6.6: {}
 
-  minimatch@11.0.12:
+  minimatch@11.0.22:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.4
+      '@isaacs/nonrecursive-glob-match': 1.1.10
+      brace-expansion: 5.1.6
 
   minipass@7.1.3: {}
 
@@ -1401,16 +1405,16 @@ snapshots:
 
   ms@2.1.3: {}
 
-  neon@9.15.5(hono@4.13.24):
+  neon@9.23.0(hono@4.13.28):
     dependencies:
       '@clack/core': 0.4.2
       '@clack/prompts': 0.10.1
-      '@hono/node-server': 2.0.4(hono@4.13.24)
+      '@hono/node-server': 2.0.4(hono@4.13.28)
       '@iarna/toml': 2.2.5
-      '@neon/config': 1.14.20
-      '@neon/config-runtime': 1.14.11
-      '@neon/realtime': 0.2.3(ws@8.23.2)
-      '@neon/sdk': 7.23.1
+      '@neon/config': 1.19.0
+      '@neon/config-runtime': 1.18.0
+      '@neon/realtime': 0.3.0(hono@4.13.28)(ws@8.23.4)
+      '@neon/sdk': 8.0.1
       '@segment/analytics-node': 1.3.0
       add-mcp: 2.6.0
       ajv: 8.20.0
@@ -1435,7 +1439,7 @@ snapshots:
       semver: 7.7.2
       undici: 7.30.5
       which: 3.0.1
-      ws: 8.23.2
+      ws: 8.23.4
       yaml: 2.9.1
       yargs: 17.7.2
       yoctocolors: 2.2.0
@@ -1488,7 +1492,7 @@ snapshots:
 
   path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.6.0
+      lru-cache: 11.6.6
       minipass: 7.1.3
 
   pg-cloudflare@1.4.1:
@@ -1628,7 +1632,7 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  ws@8.23.2: {}
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:
