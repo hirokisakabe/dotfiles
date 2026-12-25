@@ -14,6 +14,12 @@ defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 
+# --- 入力ソースの切り替え -------------------------------------------------
+# 「前の入力ソースを選択」(60) を F18 (キーコード 79) に割り当てる
+# Caps Lock → F18 の変換は packages/keyboard の LaunchAgent が行う
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
+  '<dict><key>enabled</key><true/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>65535</integer><integer>79</integer><integer>8388608</integer></array></dict></dict>'
+
 # --- 外観 ---------------------------------------------------------------
 # すべてのファイル拡張子を表示
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
@@ -58,6 +64,8 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 defaults write com.apple.controlcenter "NSStatusItem Visible Battery" -bool false
 
 # --- 反映 ---------------------------------------------------------------
+# キーボードショートカットの変更を反映
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
 for app in Dock Finder SystemUIServer; do
   killall "$app" >/dev/null 2>&1 || true
 done
