@@ -34,6 +34,8 @@ defaults write NSGlobalDomain _HIHideMenuBar -bool true
 defaults write com.apple.finder NewWindowTarget -string "PfDe"
 
 # --- Dock / Mission Control ----------------------------------------------
+# Dock を画面の左に置く
+defaults write com.apple.dock orientation -string "left"
 # Dock を自動的に隠す
 defaults write com.apple.dock autohide -bool true
 # 最近使ったアプリを Dock に表示しない

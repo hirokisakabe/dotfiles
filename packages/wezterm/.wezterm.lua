@@ -17,12 +17,12 @@ local border = '#dce0e8'     -- crust
 config.color_scheme = 'Catppuccin Latte'
 
 config.font = wezterm.font_with_fallback {
-  { family = "OverpassM Nerd Font" },
+  { family = "UbuntuMono Nerd Font" },
   { family = "Moralerspace Argon" },
 }
 
 config.window_frame = {
-  font = wezterm.font { family = "OverpassM Nerd Font" },
+  font = wezterm.font { family = "UbuntuMono Nerd Font" },
   font_size = 13.0,
   active_titlebar_bg = surface,
   inactive_titlebar_bg = surface,
@@ -74,9 +74,9 @@ config.inactive_pane_hsb = {
 config.front_end = 'WebGpu'
 config.freetype_load_flags = 'NO_HINTING'
 
-config.font_size = 13.0
+config.font_size = 15.0 -- Ubuntu Mono は字面が小さいため大きめにする
 config.line_height = 1.08
-config.cell_width = 1.01
+config.cell_width = 1.15
 config.scrollback_lines = 10000
 config.keys = {
   {
