@@ -133,13 +133,13 @@ gitalias-install: ## GitAlias をインストール
 gitalias-update: gitalias-install ## GitAlias を更新
 
 vim-plugins-install: ## 管理対象の Vim プラグインをインストール
-	@if [ ! -d "$$HOME/.vim/pack/themes/start/catppuccin" ]; then \
+	@if [ ! -d "$$HOME/.vim/pack/themes/start/iceberg" ]; then \
 		mkdir -p "$$HOME/.vim/pack/themes/start"; \
-		git clone --depth 1 https://github.com/catppuccin/vim.git "$$HOME/.vim/pack/themes/start/catppuccin"; \
+		git clone --depth 1 https://github.com/cocopon/iceberg.vim.git "$$HOME/.vim/pack/themes/start/iceberg"; \
 	fi
 
 vim-plugins-update: vim-plugins-install ## 管理対象の Vim プラグインを更新
-	git -C "$$HOME/.vim/pack/themes/start/catppuccin" pull --ff-only
+	git -C "$$HOME/.vim/pack/themes/start/iceberg" pull --ff-only
 
 bat-cache-build: ## bat のテーマキャッシュを再構築
 	bat cache --build

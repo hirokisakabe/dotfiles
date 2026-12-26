@@ -10,18 +10,18 @@ $line_break\
 $character"""
 
 
-# Catppuccin Latte palette
+# Iceberg Light palette
 [directory]
-style = "bold #1e66f5"
+style = "bold #2d539e"
 
 [character]
-success_symbol = "[❯](#40a02b)"
-error_symbol = "[❯](#d20f39)"
-vimcmd_symbol = "[❮](#8839ef)"
+success_symbol = "[❯](#668e3d)"
+error_symbol = "[❯](#cc517a)"
+vimcmd_symbol = "[❮](#7759b4)"
 
 [git_branch]
 format = "[$branch]($style)"
-style = "bold #8839ef"
+style = "bold #7759b4"
 
 [git_status]
 format = "[(*$conflicted$untracked$modified$staged$renamed$deleted) ($ahead_behind$stashed)]($style)"

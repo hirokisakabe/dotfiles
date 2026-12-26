@@ -74,7 +74,6 @@ cask "font-monaspace"
 cask "font-moralerspace"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-overpass-nerd-font"
-cask "font-ubuntu-mono-nerd-font"
 
 # --- Browsers ---
 cask "google-chrome"

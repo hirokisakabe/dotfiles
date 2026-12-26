@@ -48,7 +48,7 @@ run_check "zsh syntax" zsh -n packages/zsh/.zshrc
 run_check "mise installation" mise doctor
 run_check "GitHub CLI extensions" check_gh_extensions
 run_check "GitAlias" test -f "$HOME/.git-extensions/gitalias.txt"
-run_check "Vim plugins" test -d "$HOME/.vim/pack/themes/start/catppuccin"
+run_check "Vim plugins" test -d "$HOME/.vim/pack/themes/start/iceberg"
 run_check "bat theme cache" sh -c 'bat --list-themes | grep -Fxq Iceberg'
 
 printf '\n'

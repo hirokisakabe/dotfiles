@@ -50,5 +50,5 @@
   "tui": "default",
   "skipAutoPermissionPrompt": true,
   "voiceEnabled": true,
-  "theme": "light"
+  "theme": "light-ansi"
 }

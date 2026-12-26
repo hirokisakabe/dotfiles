@@ -34,24 +34,25 @@ hooksPath = ~/.git-hooks
 diffFilter = delta --color-only
 
 [delta]
-# Catppuccin Latte palette
+# Iceberg Light palette
 navigate = true
+light = true
 line-numbers = true
 syntax-theme = ansi
-minus-style = syntax "#f4d6dd"
-minus-emph-style = syntax "#ecb3c0"
-plus-style = syntax "#d9ecd5"
-plus-emph-style = syntax "#b9dcb1"
+minus-style = syntax "#eccfd8"
+minus-emph-style = syntax "#e0a9b9"
+plus-style = syntax "#d3e2c8"
+plus-emph-style = syntax "#b3cf9f"
 zero-style = syntax
-line-numbers-minus-style = "#d20f39"
-line-numbers-plus-style = "#40a02b"
-line-numbers-left-style = "#9ca0b0"
-line-numbers-right-style = "#9ca0b0"
-line-numbers-zero-style = "#9ca0b0"
-file-style = "#1e66f5" bold
-file-decoration-style = "#bcc0cc" ul
-hunk-header-style = "#8839ef" bold
-hunk-header-decoration-style = "#bcc0cc" box
+line-numbers-minus-style = "#cc517a"
+line-numbers-plus-style = "#668e3d"
+line-numbers-left-style = "#8389a3"
+line-numbers-right-style = "#8389a3"
+line-numbers-zero-style = "#8389a3"
+file-style = "#2d539e" bold
+file-decoration-style = "#9fa7bd" ul
+hunk-header-style = "#7759b4" bold
+hunk-header-decoration-style = "#9fa7bd" box
 
 [merge]
 conflictStyle = zdiff3
