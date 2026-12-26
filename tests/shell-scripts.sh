@@ -126,8 +126,6 @@ test_doctor() {
   home="$test_root/doctor-home"
   mkdir -p "$home/.git-extensions" "$home/.vim/pack/themes/start/catppuccin"
   : >"$home/.git-extensions/gitalias.txt"
-  mkdir -p "$home/Library/Application Support/Übersicht"
-  ln -s "$repo_root/ubersicht/widgets" "$home/Library/Application Support/Übersicht/widgets"
   write_doctor_mocks
 
   output=$(make -s -C "$repo_root" doctor HOME="$home" PATH="$bin_dir:$PATH" PACKAGES=zsh)
@@ -136,30 +134,6 @@ test_doctor() {
     fail 'doctor accepted pending Stow changes'
   fi
   assert_contains "$output" '[FAIL] Stow links'
-}
-
-test_ubersicht_link() {
-  local home source widgets output backup
-  home="$test_root/ubersicht-home"
-  source="$test_root/ubersicht-source"
-  widgets="$home/Library/Application Support/Übersicht/widgets"
-  mkdir -p "$source" "$widgets"
-  printf 'existing\n' >"$widgets/existing.jsx"
-
-  HOME="$home" "$repo_root/scripts/ubersicht-link.sh" "$source" >/dev/null
-  [ "$(readlink "$widgets")" = "$source" ] || fail 'widgets folder was not linked'
-  backup=$(find "$home/Library/Application Support/Übersicht" -maxdepth 1 -name 'widgets.backup.*' -print -quit)
-  [ -f "$backup/existing.jsx" ] || fail 'existing widgets folder was not backed up'
-
-  output=$(HOME="$home" "$repo_root/scripts/ubersicht-link.sh" "$source")
-  assert_contains "$output" 'リンク済みです'
-
-  rm "$widgets"
-  ln -s "$test_root" "$widgets"
-  if output=$(HOME="$home" "$repo_root/scripts/ubersicht-link.sh" "$source" 2>&1); then
-    fail 'unmanaged widgets link was replaced'
-  fi
-  assert_contains "$output" '管理外のリンクがあります'
 }
 
 test_macos_defaults() {
@@ -189,5 +163,4 @@ test_claude_presence
 test_skills_install
 test_doctor
 test_macos_defaults
-test_ubersicht_link
 printf 'All shell script tests passed.\n'

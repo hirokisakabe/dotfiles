@@ -11,6 +11,3 @@ install.sh
 *.rules
 .wt/
 packages/mise/.config/mise/locks/
-
-# 外部データを間引いて生成したもの
-ubersicht/widgets/lib/assets/

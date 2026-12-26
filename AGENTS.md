@@ -12,7 +12,6 @@ macOS 向けの dotfiles リポジトリ。Homebrew でパッケージ管理、G
 - `packages/*/`: mirrored home-directory layout (for example, `packages/yazi/.config/yazi/`).
 - `Makefile`: primary task entrypoint for setup, linking, and package maintenance.
 - `install.sh`: bootstrap script used by `make install`.
-- `ubersicht/widgets/`: Übersicht のウィジェット。Übersicht はシンボリックリンクのウィジェットファイルを読み込まないため Stow 管理外とし、`make ubersicht-link` で `~/Library/Application Support/Übersicht/widgets` をこのフォルダへフォルダごとリンクする。
 - `Brewfile` / `Brewfile.lock.json`: Homebrew package definitions and lock data.
 
 ```
@@ -51,7 +50,6 @@ Use `make` targets as the standard workflow:
 - `make stow-link`: `packages/` 配下を `$HOME` にシンボリックリンク化。
 - `make stow-unlink`: Stow 管理のシンボリックリンクを削除。
 - `make mise-install`: mise 管理の開発 CLI と Terraform をインストール。
-- `make ubersicht-link`: Übersicht の widgets フォルダを `ubersicht/widgets` へリンク（既存フォルダは `widgets.backup.*` に退避）。
 - `make macos-defaults`: `scripts/macos-defaults.sh` で macOS の `defaults` 設定（Dock・Finder・トラックパッド・入力補正など）を適用。システム設定を書き換えるため `make install` には含めず、手動で実行する。
 
 Example: `make stow-link` after adding a new file under `packages/zsh/`.
