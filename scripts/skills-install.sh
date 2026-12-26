@@ -42,12 +42,8 @@ for skill_spec in "$@"; do
   claude_path="$CLAUDE_SKILLS_DIR/$skill"
 
   if [ -L "$canonical_path" ]; then
-    if is_managed_skill "$canonical_path" "$repository" "$expected_skill_path"; then
-      rm -f "$canonical_path"
-    else
-      printf '%s\n' "管理外の symlink と競合しています: $canonical_path" >&2
-      exit 1
-    fi
+    printf '%s\n' "管理外の symlink と競合しています: $canonical_path" >&2
+    exit 1
   elif [ -e "$canonical_path" ] && ! is_managed_skill "$canonical_path" "$repository" "$expected_skill_path"; then
     printf '%s\n' "管理外の既存 skill と競合しています: $canonical_path" >&2
     exit 1
@@ -55,26 +51,13 @@ for skill_spec in "$@"; do
 
   gh skill install "$repository" "$skill_source" --dir "$AGENT_SKILLS_DIR" -f
 
-  if [ -L "$claude_path" ]; then
-    target=$(readlink "$claude_path")
-    if [ "$claude_path" -ef "$canonical_path" ]; then
-      :
-    elif [ ! -e "$claude_path" ]; then
-      printf '%s\n' "既存の壊れた外部 symlink を保持します: $claude_path -> $target"
-    elif is_managed_skill "$claude_path" "$repository" "$expected_skill_path"; then
-      rm -f "$claude_path"
-    else
-      printf '%s\n' "既存の外部 symlink を保持します: $claude_path -> $target"
-    fi
+  if [ "$claude_path" -ef "$canonical_path" ]; then
+    :
+  elif [ -L "$claude_path" ]; then
+    printf '%s\n' "既存の外部 symlink を保持します: $claude_path -> $(readlink "$claude_path")"
   elif [ -e "$claude_path" ]; then
-    if is_managed_skill "$claude_path" "$repository" "$expected_skill_path"; then
-      rm -rf "$claude_path"
-    else
-      printf '%s\n' "管理外の既存 skill を保持します: $claude_path"
-    fi
-  fi
-
-  if [ ! -e "$claude_path" ] && [ ! -L "$claude_path" ]; then
+    printf '%s\n' "管理外の既存 skill を保持します: $claude_path"
+  else
     if [ "$AGENT_SKILLS_DIR" = "$HOME/.agents/skills" ] && [ "$CLAUDE_SKILLS_DIR" = "$HOME/.claude/skills" ]; then
       link_target="../../.agents/skills/$skill"
     else
