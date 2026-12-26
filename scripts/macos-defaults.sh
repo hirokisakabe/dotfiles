@@ -42,8 +42,8 @@ defaults write com.apple.finder _FXSortFoldersFirst -bool true
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 
 # --- Dock / Mission Control ----------------------------------------------
-# Dock を画面の左に置く
-defaults write com.apple.dock orientation -string "left"
+# Dock を画面の下に置く
+defaults write com.apple.dock orientation -string "bottom"
 # Dock を自動的に隠す
 defaults write com.apple.dock autohide -bool true
 # 最近使ったアプリを Dock に表示しない
