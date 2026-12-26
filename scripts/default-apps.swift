@@ -10,7 +10,7 @@ import UniformTypeIdentifiers
 // --- 設定 ---------------------------------------------------------------
 // アプリの bundle ID と、そのアプリで開く拡張子
 let defaultApps: [(bundleID: String, extensions: [String])] = [
-    ("dev.zed.Zed", ["txt", "md", "json", "yaml", "py", "sh", "lua"])
+    ("com.microsoft.VSCode", ["txt", "md", "json", "yaml", "py", "sh", "lua"])
 ]
 
 // --- 処理 ---------------------------------------------------------------
