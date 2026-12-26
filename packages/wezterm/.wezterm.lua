@@ -13,6 +13,7 @@ local hover_bg = '#ccd0da'   -- surface0
 local foreground = '#4c4f69' -- text
 local muted = '#6c6f85'      -- subtext0
 local border = '#dce0e8'     -- crust
+local session_fg = '#8c8fa1' -- overlay1
 
 config.color_scheme = 'Catppuccin Latte'
 
@@ -23,7 +24,7 @@ config.font = wezterm.font_with_fallback {
 
 config.window_frame = {
   font = wezterm.font { family = "UbuntuMono Nerd Font" },
-  font_size = 13.0,
+  font_size = 16.0, -- タブバーの高さもこの値に連動する
   active_titlebar_bg = surface,
   inactive_titlebar_bg = surface,
   active_titlebar_border_bottom = border,
@@ -146,19 +147,27 @@ end
 wezterm.on('format-tab-title', function(tab, tabs, panes, tab_config, hover, max_width)
   local pane = tab.active_pane
   local title = pane.title
+  local session = ''
   local cwd = pane.current_working_dir
   if cwd then
     local path = cwd.file_path or tostring(cwd)
     local dir = path:match('([^/]+)/?$')
     if dir and is_claude_title(title) then
-      title = dir .. ' - ' .. title
-    else
-      title = dir or title
+      session = '  ' .. title
     end
+    title = dir or title
   end
 
-  title = wezterm.truncate_right(title, max_width - 6)
-  return '   ' .. title .. '   '
+  -- ディレクトリ名を濃く、セッション名を薄くして見分けやすくする
+  local width = max_width - 6
+  title = wezterm.truncate_right(title, width)
+  session = wezterm.truncate_right(session, math.max(width - wezterm.column_width(title), 0))
+  return {
+    { Foreground = { Color = (tab.is_active or hover) and foreground or muted } },
+    { Text = '   ' .. title },
+    { Foreground = { Color = session_fg } },
+    { Text = session .. '   ' },
+  }
 end)
 
 config.window_background_opacity = 1.0
