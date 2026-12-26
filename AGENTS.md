@@ -51,6 +51,7 @@ Use `make` targets as the standard workflow:
 - `make stow-unlink`: Stow 管理のシンボリックリンクを削除。
 - `make mise-install`: mise 管理の開発 CLI と Terraform をインストール。
 - `make macos-defaults`: `scripts/macos-defaults.sh` で macOS の `defaults` 設定（Dock・Finder・トラックパッド・入力補正など）を適用。システム設定を書き換えるため `make install` には含めず、手動で実行する。
+- `make default-apps`: `scripts/default-apps.swift` で拡張子ごとのデフォルトアプリを設定。変更時に macOS の確認ダイアログが出ることがあるため `make install` には含めず、手動で実行する。`./scripts/default-apps.swift --check` で、変更せずに差分だけを確認できる。
 
 Example: `make stow-link` after adding a new file under `packages/zsh/`.
 

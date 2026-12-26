@@ -28,10 +28,18 @@ defaults write NSGlobalDomain AppleAccentColor -int -1
 defaults write NSGlobalDomain AppleHighlightColor -string "0.847059 0.847059 0.862745 Graphite"
 # メニューバーを自動的に隠す
 defaults write NSGlobalDomain _HIHideMenuBar -bool true
+# フルスクリーン時もメニューバーを自動的に隠す
+defaults write NSGlobalDomain AppleMenuBarVisibleInFullscreen -bool false
 
 # --- Finder -------------------------------------------------------------
 # 新規ウインドウでデスクトップを開く
 defaults write com.apple.finder NewWindowTarget -string "PfDe"
+# パスバーを表示
+defaults write com.apple.finder ShowPathbar -bool true
+# 名前順の表示でフォルダを先頭にする
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
+# 検索対象のデフォルトを現在のフォルダにする
+defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 
 # --- Dock / Mission Control ----------------------------------------------
 # Dock を画面の左に置く
@@ -60,10 +68,20 @@ defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 # タイル表示したウインドウの間にマージンを入れない
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+# 画面端へのドラッグによるタイル表示を無効化
+defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
 
 # --- コントロールセンター ---------------------------------------------------
 # メニューバーにバッテリーを表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible Battery" -bool false
+
+# --- メニューバー ---------------------------------------------------------
+# Spotlight と Siri のアイコンを表示しない
+defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
+defaults write com.apple.Siri StatusMenuVisible -bool false
+# 時計に曜日を表示し、日付は表示しない（ShowDate の 0 = スペースに余裕があるときだけ表示）
+defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
+defaults write com.apple.menuextra.clock ShowDate -int 0
 
 # --- 反映 ---------------------------------------------------------------
 # キーボードショートカットの変更を反映
