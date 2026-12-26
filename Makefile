@@ -31,7 +31,7 @@ CLAUDE_SKILLS_DIR ?= $(HOME)/.claude/skills
 
 .PHONY: help test install _install update doctor \
 	brew-install brew-update brewfile-dump brew-prune \
-	stow-link stow-unlink _clean-legacy-claude-skills-stow \
+	stow-link stow-unlink \
 	macos-defaults default-apps \
 	mise-install skills-install skills-update \
 	gh-extensions-install gh-extensions-update \
@@ -94,24 +94,10 @@ brew-prune: ## Brewfile にない Homebrew パッケージを確認後に削除
 	esac
 
 stow-link: ## packages 配下をホームディレクトリへリンク
-	$(MAKE) _clean-legacy-claude-skills-stow
 	cd packages && stow -v --no-folding -t "$$HOME" $(PACKAGES)
 
 stow-unlink: ## Stow 管理のシンボリックリンクを削除
-	$(MAKE) _clean-legacy-claude-skills-stow
 	cd packages && stow -v --no-folding -D -t "$$HOME" $(PACKAGES)
-
-_clean-legacy-claude-skills-stow:
-	@if [ -L "$$HOME/.claude/skills" ]; then \
-		target=$$(readlink "$$HOME/.claude/skills"); \
-		case "$$target" in *packages/claude-skills/.claude/skills*) rm -f "$$HOME/.claude/skills" ;; esac; \
-	fi
-	@if [ -d "$$HOME/.claude/skills" ]; then \
-		find "$$HOME/.claude/skills" -type l -print 2>/dev/null | while IFS= read -r link; do \
-			target=$$(readlink "$$link"); \
-			case "$$target" in *packages/claude-skills/.claude/skills/*) rm -f "$$link" ;; esac; \
-		done; \
-	fi
 
 macos-defaults: ## macOS の defaults 設定を適用（システム設定を書き換えるため手動で実行）
 	./scripts/macos-defaults.sh
