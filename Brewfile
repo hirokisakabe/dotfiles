@@ -51,7 +51,7 @@ cask "gcloud-cli"
 
 # --- Development Apps ---
 cask "wezterm"
-cask "zed"
+cask "visual-studio-code"
 cask "flutter"
 cask "unity-hub"
 cask "unity-cli"
