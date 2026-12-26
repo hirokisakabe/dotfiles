@@ -6,24 +6,27 @@ if wezterm.config_builder then
   config = wezterm.config_builder()
 end
 
--- Catppuccin Latte palette
-local background = '#eff1f5' -- base
-local surface = '#e6e9ef'    -- mantle
-local hover_bg = '#ccd0da'   -- surface0
-local foreground = '#4c4f69' -- text
-local muted = '#6c6f85'      -- subtext0
-local border = '#dce0e8'     -- crust
-local session_fg = '#8c8fa1' -- overlay1
+-- Iceberg Light palette
+local background = '#e8e9ec' -- base
+local surface = '#dcdfe7'    -- タブバー
+local hover_bg = '#c9cdd7'
+local foreground = '#33374c'
+local muted = '#6b7089'
+local border = '#cad0de'
+local session_fg = '#8389a3' -- muted よりさらに薄く
 
-config.color_scheme = 'Catppuccin Latte'
+-- 内蔵の iceberg-light は選択範囲が黒く反転するので、公式の Iceberg と同じ淡い色にする
+local iceberg = wezterm.color.get_builtin_schemes()['iceberg-light']
+iceberg.selection_bg = '#c9cdd7'
+iceberg.selection_fg = '#33374c'
+config.color_schemes = { ['Iceberg Light'] = iceberg }
+config.color_scheme = 'Iceberg Light'
 
-config.font = wezterm.font_with_fallback {
-  { family = "UbuntuMono Nerd Font" },
-  { family = "Moralerspace Argon" },
-}
+local font_family = "HackGen35 Console NF" -- 英字と日本語の幅が 3:5
+config.font = wezterm.font_with_fallback { font_family, "Hiragino Sans" }
 
 config.window_frame = {
-  font = wezterm.font { family = "UbuntuMono Nerd Font" },
+  font = wezterm.font(font_family),
   font_size = 16.0, -- タブバーの高さもこの値に連動する
   active_titlebar_bg = surface,
   inactive_titlebar_bg = surface,
@@ -68,16 +71,15 @@ config.colors = {
   },
 }
 config.inactive_pane_hsb = {
-  saturation = 0.6,
-  brightness = 0.96,
+  saturation = 0.9,
+  brightness = 0.94,
 }
 
 config.front_end = 'WebGpu'
 config.freetype_load_flags = 'NO_HINTING'
 
-config.font_size = 15.0 -- Ubuntu Mono は字面が小さいため大きめにする
+config.font_size = 14.0
 config.line_height = 1.08
-config.cell_width = 1.15
 config.scrollback_lines = 10000
 config.keys = {
   {

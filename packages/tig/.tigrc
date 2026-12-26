@@ -1,12 +1,12 @@
-# Catppuccin Latte color scheme
-# 端末 (WezTerm: Catppuccin Latte) の ANSI パレットに追従させるため名前付きカラーを使う
+# Iceberg Light color scheme
+# 端末 (WezTerm: Iceberg Light) の ANSI パレットに追従させるため名前付きカラーを使う
 
 color default            default default
-color cursor             default white
+color cursor             black   white
 color status             blue    default
-color title-blame        default white
-color title-focus        default white
-color title-blur         black   default
+color title-blame        black   white
+color title-focus        black   white
+color title-blur         white   black
 color main-date          cyan    default
 color main-author        magenta default
 color main-commit        default default

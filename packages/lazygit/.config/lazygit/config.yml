@@ -1,26 +1,26 @@
-# Catppuccin Latte palette (catppuccin/lazygit latte-blue)
+# Iceberg Light palette
 gui:
   theme:
     activeBorderColor:
-      - "#1e66f5"
+      - "#2d539e"
       - bold
     inactiveBorderColor:
-      - "#6c6f85"
+      - "#8389a3"
     optionsTextColor:
-      - "#1e66f5"
+      - "#2d539e"
     selectedLineBgColor:
-      - "#ccd0da"
+      - "#c9cdd7"
     selectedRangeBgColor:
-      - "#ccd0da"
+      - "#c9cdd7"
     cherryPickedCommitBgColor:
-      - "#bcc0cc"
+      - "#9fa7bd"
     cherryPickedCommitFgColor:
-      - "#1e66f5"
+      - "#2d539e"
     unstagedChangesColor:
-      - "#d20f39"
+      - "#cc517a"
     defaultFgColor:
-      - "#4c4f69"
+      - "#33374c"
     searchingActiveBorderColor:
-      - "#df8e1d"
+      - "#c57339"
   authorColors:
-    "*": "#7287fd"
+    "*": "#22478e"
