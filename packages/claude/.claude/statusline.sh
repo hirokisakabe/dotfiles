@@ -4,15 +4,6 @@
 # 値が無い項目は表示しない。使用率は 50% 未満=緑 / 80% 未満=黄 / それ以上=赤。
 input=$(cat)
 
-# Übersicht の cockpit ウィジェット用に、最新の rate_limits をキャッシュへ書き出す
-RL_CACHE="$HOME/Library/Caches/uebersicht-dashboard/rate-limits.json"
-RL=$(printf '%s' "$input" | jq -c --argjson now "$(date +%s)" \
-  'if .rate_limits then .rate_limits + {updated_at: $now} else empty end' 2>/dev/null)
-if [ -n "$RL" ]; then
-  mkdir -p "${RL_CACHE%/*}" &&
-    printf '%s\n' "$RL" >"$RL_CACHE.tmp" && mv "$RL_CACHE.tmp" "$RL_CACHE"
-fi
-
 # ブランチ: worktree セッションなら入力 JSON の値を使い、無ければ git に問い合わせる
 BRANCH=$(printf '%s' "$input" | jq -r '.worktree.branch // empty')
 if [ -z "$BRANCH" ]; then

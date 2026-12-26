@@ -42,14 +42,8 @@ check_gh_extensions() {
     grep -Fq 'babarot/gh-infra' <<<"$output"
 }
 
-# shellcheck disable=SC2329
-check_ubersicht_link() {
-  [ "$(readlink "$HOME/Library/Application Support/Übersicht/widgets")" = "$PWD/ubersicht/widgets" ]
-}
-
 run_check "Homebrew dependencies" brew bundle check --verbose --file=Brewfile
 run_check "Stow links" check_stow
-run_check "Übersicht widgets link" check_ubersicht_link
 run_check "zsh syntax" zsh -n packages/zsh/.zshrc
 run_check "mise installation" mise doctor
 run_check "GitHub CLI extensions" check_gh_extensions
