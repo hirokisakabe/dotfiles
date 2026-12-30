@@ -27,6 +27,10 @@ setopt share_history
 setopt hist_ignore_all_dups
 setopt auto_cd
 
+# 再起動で ssh-agent から消える SSH 鍵を、キーチェーンから読み込み直す（コミット署名に使うため）
+# 初回だけ `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` でパスフレーズを保存しておく
+/usr/bin/ssh-add -q --apple-load-keychain 2>/dev/null
+
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
 
