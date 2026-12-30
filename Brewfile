@@ -1,8 +1,6 @@
 # --- Tap repositories ---
-tap "homebrew/bundle"
 tap "charmbracelet/tap"
 tap "k1LoW/tap"
-tap "steipete/tap"
 
 # --- Shell & Environment ---
 brew "zsh"

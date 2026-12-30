@@ -12,7 +12,7 @@ macOS 向けの dotfiles リポジトリ。Homebrew でパッケージ管理、G
 - `packages/*/`: mirrored home-directory layout (for example, `packages/yazi/.config/yazi/`).
 - `Makefile`: primary task entrypoint for setup, linking, and package maintenance.
 - `install.sh`: bootstrap script used by `make install`.
-- `Brewfile` / `Brewfile.lock.json`: Homebrew package definitions and lock data.
+- `Brewfile`: Homebrew package definitions.
 
 ```
 packages/           # Stow パッケージ（各ツールの設定ファイル）
@@ -22,7 +22,16 @@ packages/           # Stow パッケージ（各ツールの設定ファイル�
 ├── git/           # .gitconfig, .gitignore_global
 ├── mise/          # .config/mise/config.toml（開発 CLI の宣言元）
 ├── starship/      # .config/starship.toml
-├── yazi/          # .config/yazi/yazi.toml
+├── yazi/          # .config/yazi/yazi.toml, theme.toml
+├── bat/           # .config/bat/config, themes/
+├── tig/           # .tigrc
+├── lazygit/       # .config/lazygit/config.yml
+├── gh-dash/       # .config/gh-dash/config.yml
+├── npm/           # .npmrc
+├── pnpm/          # Library/Preferences/pnpm/config.yaml
+├── uv/            # .config/uv/uv.toml
+├── atuin/         # .config/atuin/config.toml
+├── keyboard/      # Library/LaunchAgents/（Caps Lock を F18 に割り当て）
 └── claude/        # .claude/settings.json, .claude/CLAUDE.md
 ```
 
@@ -49,6 +58,8 @@ Use `make` targets as the standard workflow:
 - `make brew-prune`: `Brewfile` にない Homebrew パッケージを確認後に削除。
 - `make stow-link`: `packages/` 配下を `$HOME` にシンボリックリンク化。
 - `make stow-unlink`: Stow 管理のシンボリックリンクを削除。
+- `make test`: スクリプトのテストを実行。
+- `make doctor`: セットアップ状態を読み取り専用で検査。
 - `make mise-install`: mise 管理の開発 CLI と Terraform をインストール。
 - `make macos-defaults`: `scripts/macos-defaults.sh` で macOS の `defaults` 設定（Dock・Finder・トラックパッド・入力補正など）を適用。システム設定を書き換えるため `make install` には含めず、手動で実行する。
 - `make default-apps`: `scripts/default-apps.swift` で拡張子ごとのデフォルトアプリを設定。変更時に macOS の確認ダイアログが出ることがあるため `make install` には含めず、手動で実行する。`./scripts/default-apps.swift --check` で、変更せずに差分だけを確認できる。
@@ -66,8 +77,9 @@ Prettier is configured as the formatter. Run `npx prettier@3 --check .` to verif
 
 ## Testing Guidelines
 
-There is no centralized automated test suite in this repository.
+`make test` runs the automated tests for the shell scripts (`tests/shell-scripts.sh`). CI runs it on pull requests.
 
+- Run `make doctor` to check the local setup without changing it.
 - Verify symlink behavior with `make stow-link` and `make stow-unlink`.
 - Run `make help` to confirm Makefile integrity after edits.
 - For tool-specific configs, run the tool’s own check command when available (for example, `git config --list`).

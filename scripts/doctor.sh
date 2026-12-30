@@ -42,7 +42,7 @@ check_gh_extensions() {
     grep -Fq 'babarot/gh-infra' <<<"$output"
 }
 
-run_check "Homebrew dependencies" brew bundle check --verbose --file=Brewfile
+run_check "Homebrew dependencies" brew bundle check --verbose --no-upgrade --file=Brewfile
 run_check "Stow links" check_stow
 run_check "zsh syntax" zsh -n packages/zsh/.zshrc
 run_check "mise installation" mise doctor
